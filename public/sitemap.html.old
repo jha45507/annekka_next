@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML sitemap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            color: black;
+            border-spacing: 5px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>HTML Sitemap</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>NO.</th>
+                <th>URL</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">1</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/arjun-amphitheatre" style="text-decoration: none;">arjun
+                        amphitheatre</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">2</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/about-us" style="text-decoration: none;">about us</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">4</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/parking-annekaa" style="text-decoration: none;">parking
+                        annekaa</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">5</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/refund-policy-annekaa" style="text-decoration: none;">refund
+                        policy annekaa</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">6</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/privacy-policy-annekaa"
+                        style="text-decoration: none;">privacy policy annekaa</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">7</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/terms-conditions-annekaa"
+                        style="text-decoration: none;">terms conditions annekaa</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">8</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/blog/annekaa-heights-for-your-stay-in-vrindavan"
+                        style="text-decoration: none;">annekaa heights for your stay in vrindavan</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">9</td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/blog/annekaa-heights:-the-perfect-blend-of-comfort-and-style"
+                        style="text-decoration: none;">annekaa heights: the perfect blend of comfort and style</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">10
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/" style="text-decoration: none;"></a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">11
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/about-us" style="text-decoration: none;">about us</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">12
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/contact-us" style="text-decoration: none;">contact us</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">13
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/facilities" style="text-decoration: none;">facilities</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">14
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/yoga-hall" style="text-decoration: none;">yoga hall</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">15
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/meditation-hall" style="text-decoration: none;">meditation
+                        hall</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">16
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/restaurant" style="text-decoration: none;">restaurant</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">17
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/spiritual-show" style="text-decoration: none;">spiritual
+                        show</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">18
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/profile" style="text-decoration: none;">profile</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">19
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.combookings" style="text-decoration: none;">bookings</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">20
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/rooms" style="text-decoration: none;">rooms</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">21
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/deluxe-room" style="text-decoration: none;">deluxe
+                        room</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">22
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/super-deluxe-room" style="text-decoration: none;">super
+                        deluxe room</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">23
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/suite-room" style="text-decoration: none;">suite
+                        room</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">24
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/dormitory" style="text-decoration: none;">dormitory</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">25
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/premium-room" style="text-decoration: none;">premium
+                        room</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">26
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/room/super-premium-room"
+                        style="text-decoration: none;">super premium room</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">27
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/space/maa-saraswati-spiritual-hall"
+                        style="text-decoration: none;">maa saraswati spiritual hall</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">28
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/space/swami-vivekanand-auditorium"
+                        style="text-decoration: none;">swami vivekanand auditorium</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">29
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/space/indra-multipurpose-hall"
+                        style="text-decoration: none;">indra multipurpose hall</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">30
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/space/arjun-amphitheater"
+                        style="text-decoration: none;">arjun amphitheater</a>
+                </td>
+            </tr>
+            <tr>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">31
+                </td>
+                <td style="background-color: #F3F4F6; border: 1px solid #dddddd; text-align: left; padding: 8px;">
+                    <a href="https://www.annekaaheights.com/space/bhojnalaya-halls"
+                        style="text-decoration: none;">bhojnalaya halls</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>
