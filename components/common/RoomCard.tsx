@@ -153,8 +153,8 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             <Link href={ `/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)} >
                                 <Button variant='outlined' >View Details</Button>
                             </Link>
-                            {room?.availableRooms != 0 ?
-                            (<Button disabled={true} className='bg-primary cursor-not-allowed'>Book Now</Button>):
+                            {bookingDetails?.noOfAdults != 0 ?
+                            (<Button disabled={room?.availableRooms != 0 } className='bg-primary cursor-not-allowed!'>Book Now</Button>):
                             (<Link  href={`/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)}>
                                 <Button className='bg-primary'>Book Now</Button>
                             </Link>)
