@@ -277,7 +277,7 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
                         <label htmlFor="start">Start Date</label>
                         <DatePicker
                             showIcon
-                            icon={<SlCalender />}
+                            icon={<SlCalender className='mr-3'/>}
                             toggleCalendarOnIconClick
                             placeholderText="Select Start Date"
                             selected={fromDate}
@@ -292,13 +292,13 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
                         <label htmlFor="end">End Date</label>
                         <DatePicker
                             showIcon
-                            icon={<SlCalender />}
+                            icon={<SlCalender className='mr-3'/>}
                             toggleCalendarOnIconClick
                             placeholderText="Select End Date"
                             selected={toDate}
                             isClearable
                             onChange={(date: any) => setToDate(date)}
-                            className=" border-black border w-full mb-4"
+                            className=" border-black border w-full mb-2"
                             minDate={fromDate}
                             dateFormat="d MMMM, yyyy"
 
@@ -318,7 +318,8 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
                     <h3 className="text-xl">Available Slots {`[${formatDate(fromDate)}]`} </h3>
 
                     <List className="flex flex-col " >
-                        {slots?.map((slot: any) => (
+                        {slots?.map((slot: any, i:number) => (
+                            !selectedSlot?._id && i === 0 && setSelectedSlot(slot),
                             <ListItem role="link" key={slot._id} disabled={!availableSlots?.includes(slot._id)} onClick={e => setSelectedSlot(slot)}>
                                 <Radio
                                     color="blue"

@@ -15,6 +15,12 @@
   .animate-blink-bg {
     animation: blink-bg 0.4s ease-in-out;
   }
+  .react-datepicker__close-icon {
+    top: -4px !important;
+  }
+  .react-datepicker__view-calendar-icon input {
+    padding: 6px 10px 5px 35px !important;
+  }
 }
 :root {
   --background: #ffffff;

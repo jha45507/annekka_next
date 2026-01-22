@@ -20,10 +20,10 @@ const HeroBanner = ({ setDrawerOpen, hall }: any) => {
                                 <p className='flex flex-col'>
                                     <span className='font-medium text-lg '>Price  :</span>
                                     {/* <span className='font-medium text-lg '>Full Day Price  :</span> */}
-                                    <span className='text-sm '>8 Hours </span>
+                                    <span className='text-sm '>{!hall?.halfDayPrice ? '8 Hours' : '4 Hours'} </span>
                                 </p>
                                 <div>
-                                    <p className='para !font-medium !text-black'> ₹{formatNumber(hall?.fullDayPrice)}</p>
+                                    <p className='para !font-medium !text-black'> ₹{formatNumber(!hall?.halfDayPrice ? hall?.fullDayPrice : hall?.halfDayPrice)}</p>
                                     <span className='text-sm '>+18% GST</span>
                                 </div>
                             </div>

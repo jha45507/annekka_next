@@ -23,8 +23,8 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     const pageData = data?.data
 
   return {
-    title: pageData?.metaTitle || "Page Not Found",
-    description: pageData?.metaDescription || "",
+    title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+    description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
 
     alternates: {
       canonical: fullUrl,
@@ -65,6 +65,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     other: {
       "article:publisher": "https://www.facebook.com/annekaaheights",
       "twitter:domain": "annekaaheights.com",
+      "twitter:url":fullUrl || "https://www.annekaaheights.com",
     },
   };
 }

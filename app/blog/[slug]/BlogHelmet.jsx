@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet';
 const BlogHelmet = ({ blogData, slug, assetUrl }) => {
     return (
         <Helmet>
-            <title>{blogData?.metaTitle || "Page Not Found"}</title>
+            <title>{blogData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes"}</title>
             <meta name="description" content={blogData?.metaDescription} />
             <link rel="canonical" href={`https://www.annekaaheights.com/blog/${slug}`} />
             

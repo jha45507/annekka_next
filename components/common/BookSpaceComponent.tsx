@@ -120,8 +120,8 @@ const SpaceCard = ({ data }: any) => {
                         </div>
                     </CardBody>
                     <CardBody className='flex flex-row items-center justify-between gap-3 md:justify-center md:flex-col md:w-2/4'>
-                        <h2 color="blue-gray" className='heading-md !text-primary text-center'> ₹{formatNumber(data?.fullDayPrice)}</h2>
-
+                        <h2 className='heading-md text-primary! text-center'> ₹{formatNumber(data?.halfDayPrice ? data?.halfDayPrice : data?.fullDayPrice)}</h2>
+                        
                         <div className='flex items-center justify-center space-x-1'>
                             {/* <Link href={`/space/${data?.slug}`} state={{ data }}> */}
                                 <Button className='bg-primary'>View Deatils</Button>

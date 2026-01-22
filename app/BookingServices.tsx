@@ -5,7 +5,7 @@ const BookingServices = () => {
     return (
         <div className='section'>
             <div className="wrapper">
-                <h1 className=' text-center text-helper'>Welcome</h1>
+                <h1 className=' text-center text-red-500'>Welcome</h1>
                 <h1 className='heading '>To Annekaa Heights in Vrindavan, India
                 </h1>
                 <h1 className='heading '>Experience a peaceful stay with comfort and convenience</h1>

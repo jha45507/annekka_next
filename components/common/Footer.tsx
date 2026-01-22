@@ -59,7 +59,7 @@ const Footer = () => {
                     <div>
                         <h3 className='heading-secoundary  !text-white'> Quick Links</h3>
                         <ul className='flex flex-col gap-2 mt-5'>
-                            <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/rooms">Room Booking </Link></li>
+                            {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/rooms">Room Booking </Link></li> */}
                             <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/space/swami-vivekanand-auditorium">Swami Vivekanand Auditorium</Link></li>
                             <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/space/maa-saraswati-spiritual-hall">Saraswati Spiritual Hall</Link></li>
                             {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/">Gallery</Link></li> */}

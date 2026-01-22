@@ -18,12 +18,12 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/room/check-individual-availability?slug=${slug}`, { next: { revalidate: 3600 } });
     const data = await response.json();
-    console.log(data?.data)
+
     const pageData = data?.data
 
   return {
-    title: pageData?.metaTitle || "Page Not Found",
-    description: pageData?.metaDescription || "",
+    title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+      description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
 
     alternates: {
       canonical: fullUrl,
@@ -64,6 +64,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     other: {
       "article:publisher": "https://www.facebook.com/annekaaheights",
       "twitter:domain": "annekaaheights.com",
+      "twitter:url": fullUrl || "https://www.annekaaheights.com",
     },
   };
 }

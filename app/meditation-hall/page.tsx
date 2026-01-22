@@ -1,5 +1,42 @@
 import BannerPrimary from '@/components/common/BannerPrimary'
+import { ResolvingMetadata, Metadata } from 'next';
+import { headers } from 'next/headers';
 import React from 'react'
+
+{/* <Helmet>
+        <title>Meditation Hall Provides a Quiet Space for Reflection</title>
+        <meta name="description" content="Discover the serenity of our Meditation Hall at Annekaa Heights. It provides a perfect setting for deep meditation, helping you reconnect with your inner self." />
+        <link rel="canonical" href={window.location.href} />
+        <meta property="og:url" content={window.location.href} />
+        <meta name="twitter:url" content={window.location.href} />
+      </Helmet> */}
+
+export async function generateMetadata( { params  }: any,  parent: ResolvingMetadata): Promise<Metadata> {
+
+  const h = await headers();
+  const fullUrl = h.get("x-full-url");
+
+  const parentMeta = await parent
+  
+  return {
+    title: 'Meditation Hall Provides a Quiet Space for Reflection',
+    description: "Discover the serenity of our Meditation Hall at Annekaa Heights. It provides a perfect setting for deep meditation, helping you reconnect with your inner self.",
+    alternates: {
+      canonical: fullUrl,
+    },
+
+     openGraph: {
+      ...parentMeta?.openGraph,
+      url: fullUrl || "https://www.annekaaheights.com",
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: 'Meditation Hall Provides a Quiet Space for Reflection',
+      description: "Discover the serenity of our Meditation Hall at Annekaa Heights. It provides a perfect setting for deep meditation, helping you reconnect with your inner self.",
+    },
+  }
+}
 
 export default function page() {
    const facilities = [

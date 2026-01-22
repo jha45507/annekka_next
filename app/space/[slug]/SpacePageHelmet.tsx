@@ -1,5 +1,4 @@
 import publicAssets from "@/utils/publicApi";
-import { Helmet } from "react-helmet";
 
 const SpacePageHelmet = ({ pageData, slug }: any) => {
 
@@ -7,7 +6,7 @@ const SpacePageHelmet = ({ pageData, slug }: any) => {
     const bannerUrl = encodeURI(`${assetUrl}${pageData?.headerBanner}`);
 
     return (
-        <Helmet>
+        <div>
 
             <title>{pageData?.metaTitle || "Page Not Found"}</title>
             <meta name="description" content={pageData?.metaDescription} />
@@ -34,7 +33,7 @@ const SpacePageHelmet = ({ pageData, slug }: any) => {
             <meta name="twitter:title" content={pageData?.metaTitle} />
             <meta name="twitter:description" content={pageData?.metaDescription} />
             <meta name="twitter:image" content={bannerUrl} />
-        </Helmet>
+        </div>
     )
 }
 

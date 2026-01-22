@@ -14,6 +14,8 @@ interface PageProps {
 export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
    const { slug } = await params;
 
+   const ImgURI = "https://chaardham.s3.ap-south-1.amazonaws.com/public/";
+
   const h = await headers();
   const fullUrl = h.get("x-full-url");
   console.log(BackendURI)
@@ -24,8 +26,8 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     const pageData = data?.data
 
   return {
-    title: pageData?.metaTitle || "Page Not Found",
-    description: pageData?.metaDescription || "",
+    title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+      description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
 
     alternates: {
       canonical: fullUrl,
@@ -47,7 +49,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 
       images: [
         {
-          url:pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/2.jpg",
+          url: pageData?.thumbnail ? ImgURI +pageData?.thumbnail : "https://www.annekaaheights.com/images/herobanner/2.jpg",
           width: 1200,
           height: 630,
         },
@@ -59,7 +61,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
       site: "@Annekaa_Heights",
       title:pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
       description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
-      images:[ pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/2.jpg"],
+      images:[ pageData?.thumbnail ? ImgURI +pageData?.thumbnail : "https://www.annekaaheights.com/images/herobanner/2.jpg",],
     },
 
     keywords: pageData?.keywords || [

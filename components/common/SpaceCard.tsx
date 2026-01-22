@@ -52,7 +52,7 @@ const SpaceCard = ({ data } :any) => {
           {/* <p className='para-sm'>Asperiores accusamus eveniet ratione deleniti earum enim, non totam consequatur aut voluptatum aliquam ex pariatur..</p> */}
 
           <div className='flex justify-between items-center'>
-            <h2  color="blue-gray" className='heading-md text-primary!'> ₹{formatNumber(data?.fullDayPrice)}</h2>
+            <h2  color="blue-gray" className='heading-md text-primary!'> ₹{formatNumber(data?.halfDayPrice ? data?.halfDayPrice : data?.fullDayPrice)}</h2>
             <Button className='bg-primary'>Book</Button>
           </div>
         </CardBody>

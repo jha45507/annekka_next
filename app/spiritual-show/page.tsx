@@ -1,6 +1,8 @@
 import BannerPrimary from '@/components/common/BannerPrimary'
 import Chip from '@/components/common/UI-Element/Chip'
-import { Metadata } from 'next'
+import OpenGraph from '@/lib/openGraph';
+import TwitterMeta from '@/lib/twitterMata';
+import { Metadata, ResolvingMetadata } from 'next'
 import { headers } from 'next/headers';
 import React from 'react'
 
@@ -8,15 +10,33 @@ import React from 'react'
  * Generates metadata for the page.
  * @returns {Promise<Metadata>} The promise resolves with metadata for the page.
  */
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata( parent: ResolvingMetadata): Promise<Metadata> {
 
     const h = await headers();
     const fullUrl = h.get("x-full-url");
+
+    const parentMeta = await parent
     return{
         title: 'Spiritual Show Offering Enlightening Experiences',
         description: "Experience transformative spiritual shows at Annekaa Heights. Engage in enlightening events that inspire, educate & foster spiritual growth for all attendees.",
         alternates: {
             canonical: fullUrl,
+        },
+
+        openGraph: OpenGraph({
+            title: 'Spiritual Show Offering Enlightening Experiences',
+            description: "Experience transformative spiritual shows at Annekaa Heights. Engage in enlightening events that inspire, educate & foster spiritual growth for all attendees.",
+
+            url: fullUrl,
+        }),
+
+        twitter:TwitterMeta({
+            title: 'Spiritual Show Offering Enlightening Experiences',
+            description: "Experience transformative spiritual shows at Annekaa Heights. Engage in enlightening events that inspire, educate & foster spiritual growth for all attendees.",
+        }),
+
+        other: {
+            "twitter:url": fullUrl || "https://www.annekaaheights.com",
         }
     }
 }

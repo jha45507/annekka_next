@@ -2,6 +2,8 @@ import { url } from 'inspector';
 import { ResolvingMetadata, Metadata } from 'next'
 import { headers } from 'next/headers';
 import ContactUsContent from './ContactUsContent';
+import OpenGraph from '@/lib/openGraph';
+import TwitterMeta from '@/lib/twitterMata';
 
 interface PageProps {
   params: {
@@ -21,9 +23,20 @@ export async function generateMetadata( { params,  }: PageProps,  parent: Resolv
       canonical: fullUrl,
     },
 
-     openGraph: {
+     openGraph: OpenGraph({
+      title: 'Contact Us at Annekaa Heights for Inquiries and Bookings',
+      description: "Get in touch with us at Annekaa Heights for inquiries, bookings, or more information.Our team is happy to assist you with any questions you may have.",
       url: fullUrl || "https://www.annekaaheights.com",
-    },
+    }),
+
+    twitter: TwitterMeta({
+      title: 'Contact Us at Annekaa Heights for Inquiries and Bookings',
+      description: "Get in touch with us at Annekaa Heights for inquiries, bookings, or more information.Our team is happy to assist you with any questions you may have.",
+    }),
+
+    other: {
+      "twitter:url": fullUrl || "https://www.annekaaheights.com",
+    }
     
   }
 }

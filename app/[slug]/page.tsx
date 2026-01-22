@@ -31,17 +31,10 @@ export async function generateMetadata( { params,  }: PageProps,  parent: Resolv
     const data = await req.json();
     const pageData = data?.data
 
-  // Extend parent OpenGraph images
-  const parentMetadata = await parent;
-  const previousImages = parentMetadata.openGraph?.images || [];
-
-  
-
-  const canonicalUrl = fullUrl;
 
   return {
-    title: pageData?.metaTitle || "Page Not Found",
-    description: pageData?.metaDescription || "",
+    title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+      description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
 
     alternates: {
       canonical: fullUrl,
@@ -87,6 +80,7 @@ export async function generateMetadata( { params,  }: PageProps,  parent: Resolv
     other: {
       "article:publisher": "https://www.facebook.com/annekaaheights",
       "twitter:domain": "annekaaheights.com",
+      "twitter:url": fullUrl || "https://www.annekaaheights.com",
     },
   };
 }
@@ -110,7 +104,6 @@ export default async function page( {params}:PageProps) {
 
     // If success is false, redirect to home page
     if (data?.success === false) {
-        console.log("Page not found")
         redirect("/");
         return null;
     }

@@ -40,12 +40,28 @@ const Navbar = () => {
             <div className='flex flex-col md:flex-col-reverse bg-white border-b border-gray-300  sticky top-0 left-0 right-0 z-40 '>
 
                 {/* Mini Chaardham nav */}
-                <div className="w-full wrapper flex flex-row  gap-5 justify-between  items-center p-2 md:hidden" >
+                <div className="w-full 0 wrapper flex flex-row  gap-5 justify-between  items-center px-2 py-0" >
 
-                    <div className='flex flex-col  items-end   '>
+                    
+
+
+
+                    <div className='flex flex-col  items-end md:hidden  '>
                         <Link href={"https://www.chaardham.in"}>
                             <img src="/images/chaardham-logo.png" alt="chardham logo" className='w-[150px]' />
                         </Link>
+                    </div>
+
+                    <div className='md:hidden'>
+                        {
+                            user._id ? (
+
+                                <ProfileMenu handleLogout={handleLogout} />
+                            ) : (
+
+                                <Button variant='filled' size='sm' className='bg-primary my-2.5 ' onClick={handleOpenSignUpModal}>Sign up</Button>
+                            )
+                        }
                     </div>
                 </div>
 
@@ -66,39 +82,39 @@ const Navbar = () => {
                                 <img src="/logo/favicon2.jpg" alt="Annekaa Heights Logo" className='w-[40px] sm:w-[50px] ' />
                                 <div className='flex flex-col items-center gap-0 leading-[1] '>
                                     <h2 className=' logo-font '>Annekaa Heights</h2>
-                                    <span className='para-sm text-red-400!  text-[10px]! sm:text-[11px]!'>Experience spiritual journey</span>
+                                    <span className='para-sm !text-red-400  !text-[10px] sm:!text-[11px]'>Experience spiritual journey</span>
 
                                 </div>
                             </Link>
                         </div>
 
                         <nav className='hidden md:block'>
-                            <ul className='flex items-center gap-10 '>
+                        <ul className='flex items-center gap-10 '>
 
-                                <li className='link'>
-                                    <Link href="/">Home</Link>
-                                </li>
-                                <li className='link'>
-                                    <Link href="about-us">About Us</Link>
-                                </li>
-                                <li className="relative group/item">
+                            <li className='link'>
+                                <Link href="/">Home</Link>
+                            </li>
+                            <li className='link'>
+                                <Link href="about-us">About Us</Link>
+                            </li>
+                            <li className="relative group/item">
 
-                                    <span className="link flex items-center gap-1 cursor-pointer">
-                                        Booking <FaAngleDown />
-                                    </span>
+                                <span className="link flex items-center gap-1 cursor-pointer">
+                                    Booking <FaAngleDown />
+                                </span>
 
-                                    <ul className="z-10 dropdown absolute p-2 border bg-white shadow-md min-w-[220px] top-8 left-0 -translate-x-[10%] rounded-md flex flex-col gap-5 opacity-0 invisible group-hover/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 transition-all duration-500 ">
-                                        <li className="link">
-                                            <Link href="/rooms">
-                                                Room Booking
-                                            </Link>
-                                        </li>
-                                        <li className="link">
-                                            <Link href="/space-booking">
-                                                Space Booking
-                                            </Link>
-                                        </li>
-                                        {/* <li className="link">
+                                <ul className="z-10 dropdown absolute p-2 border bg-white shadow-md min-w-[220px] top-8 left-0 -translate-x-[10%] rounded-md flex flex-col gap-5 opacity-0 invisible group-hover/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 transition-all duration-500 ">
+                                    <li className="link">
+                                        <Link href="/rooms">
+                                            Room Booking
+                                        </Link>
+                                    </li>
+                                    <li className="link">
+                                        <Link href="/space-booking">
+                                            Space Booking
+                                        </Link>
+                                    </li>
+                                    {/* <li className="link">
                                         <Link href="/space/maa-saraswati-spiritual-hall">
                                             Maa Saraswati Spiritual Hall
                                         </Link>
@@ -121,24 +137,23 @@ const Navbar = () => {
                                     {/* <li className='link'>
                                         <Link href="/space/jai-mala" onClick={toggleDrawer}>Jai Mala Booking</Link>
                                     </li> */}
-                                    </ul>
-                                </li>
+                                </ul>
+                            </li>
 
-                                <li className='link'>
-                                    <Link href="/facilities">Facilities</Link>
-                                </li>
-                                {/* <li className='link'>
+                            <li className='link'>
+                                <Link href="/facilities">Facilities</Link>
+                            </li>
+                            {/* <li className='link'>
                                 <Link href="/">Gallery</Link>
                             </li> */}
-                                <li className='link'>
-                                    <Link href="/contact-us">Contact Us</Link>
-                                </li>
+                            <li className='link'>
+                                <Link href="/contact-us">Contact Us</Link>
+                            </li>
 
 
 
-                            </ul>
+                        </ul>
                         </nav>
-
                         <div>
                             <IoMenu size={30} className='cursor-pointer block md:hidden' onClick={toggleDrawer} />
                         </div>
@@ -148,31 +163,28 @@ const Navbar = () => {
                                 <img src="/images/chaardham-logo.png" alt="chardham logo" className='w-[150px] ' />
                             </Link>
                         </div>
-
-                        {
+                        <div className='hidden md:block'>
+                            {
                             user._id ? (
 
                                 <ProfileMenu handleLogout={handleLogout} />
                             ) : (
 
-                                <Button variant='filled' size='sm' className='bg-primary p-4' onClick={handleOpenSignUpModal}>Sign up</Button>
+                                <Button variant='filled' size='sm' className='bg-primary ' onClick={handleOpenSignUpModal}>Sign up</Button>
                             )
                         }
+                        </div>
                     </div>
                 </div>
 
 
                 {/* drawer for small screen */}
-                <div tabIndex={1} className={`overflow-y-scroll fixed top-0 right-10 h-full w-[80%] bg-white z-50 transform ${drawerOpen ? 'translate-x-0 ' : '-translate-x-full '} transition-transform duration-700 md:hidden`} onBlur={e => setDrawerOpen(false)}>
+                <div tabIndex={1} className={`overflow-y-scroll fixed top-0 left-0 h-full w-[80%] bg-white z-50 transform ${drawerOpen ? 'translate-x-0 ' : '-translate-x-full '} transition-transform duration-700 md:hidden`} onBlur={e => setDrawerOpen(false)}>
 
                     <div className='flex justify-between items-center p-4 border-b border-gray-100'>
                         <h2 className='logo-font'>Annekaa Heights</h2>
                         <IoClose size={28} className='cursor-pointer text-gray-700 hover:text-gray-900' onClick={toggleDrawer} />
-
-
                     </div>
-
-
 
 
 
@@ -239,12 +251,12 @@ const Navbar = () => {
                             {
                                 user._id ? (
                                     <li className='link text-primary text-md'>
-                                        <Button variant='outlined' size='sm' href="#" onClick={(e: any) => { toggleDrawer(); handleLogout(); }}>Logout</Button>
+                                        <Button variant='outlined' size='sm' href="#" onClick={e => { toggleDrawer(); handleLogout(); }}>Logout</Button>
                                     </li>
 
                                 ) : (
                                     <div className='flex gap-5'>
-                                        <Button className='bg-primary' onClick={(e: any) => { toggleDrawer(); handleOpenSignUpModal(); }}>Login</Button>
+                                        <Button className='bg-primary' onClick={e => { toggleDrawer(); handleOpenSignUpModal(); }}>Login</Button>
                                     </div>
                                 )
                             }
@@ -256,7 +268,7 @@ const Navbar = () => {
                 {/* Overlay to close the drawer when clicking outside */}
                 {drawerOpen && (
                     <div
-                        className="fixed inset-0 bg-black bg-opacity-50 z-40"
+                        className="fixed inset-0 bg-black/50 z-40"
                         onClick={toggleDrawer}
                     />
                 )}
@@ -266,7 +278,7 @@ const Navbar = () => {
 
             <LoginModal />
         </>
-    );
+    );;
 }
 
 
@@ -329,7 +341,7 @@ function ProfileMenu({ handleLogout }: any) {
                     />
                 </Button>
             </MenuHandler>
-            <MenuList className="p-1">
+            <MenuList className="p-1 right-0">
                 {profileMenuItems.map(({ label, icon }: any, key) => {
                     const isLastItem = key === profileMenuItems.length - 1;
                     return (
