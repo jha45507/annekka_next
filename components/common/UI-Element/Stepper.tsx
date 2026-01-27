@@ -1,66 +1,77 @@
 // Stepper.tsx
 "use client";
 
-import React, { createContext, useContext, useState, forwardRef } from 'react';
+import React, { createContext } from 'react';
 
 interface StepperContextType {
   activeStep: number;
-  orientation?: 'horizontal' | 'vertical';
-  isLastStep: (stepIndex: number) => boolean;
+  orientation: 'horizontal' | 'vertical';
+  totalSteps: number;
+  isLastStep: (index: number) => boolean;
+  activeLineClassName?: string;
 }
 
-const StepperContext = createContext<StepperContextType | undefined>(undefined);
+export const StepperContext = createContext<StepperContextType | undefined>(undefined);
 
-interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
-  activeStep?: number;
-  className?: string;
-  activeLineClassName?: string;
-  lineClassName?: string;
+interface StepperProps {
+  activeStep: number;
   orientation?: 'horizontal' | 'vertical';
   children: React.ReactNode;
+  className?: string;
+  lineClassName?: string;
+  activeLineClassName?: string;
 }
 
-const Stepper = forwardRef<HTMLDivElement, StepperProps>(
-  ({ 
-    activeStep = 0, 
-    className = '', 
-    activeLineClassName = "bg-primary",
-    lineClassName = "bg-blue-gray-200",
-    orientation = 'horizontal', 
-    children, 
-    ...rest 
-  }, ref) => {
-    const value = {
-      activeStep,
-      orientation,
-      isLastStep: (stepIndex: number) => stepIndex === React.Children.count(children) - 1,
-    };
+const Stepper: React.FC<StepperProps> = ({ 
+  activeStep, 
+  orientation = 'horizontal', 
+  children,
+  className = '',
+  lineClassName = 'bg-gray-300',
+  activeLineClassName = 'bg-primary'
+}) => {
+  const childArray = React.Children.toArray(children);
+  const totalSteps = childArray.length;
 
-    const baseClasses = 'relative flex flex-col mt-6 mx-auto';
+  const isLastStep = (index: number) => index === totalSteps - 1;
 
-    const orientationClasses = orientation === 'vertical'
-      ? 'flex-col items-stretch max-w-md'
-      : 'flex-row items-center justify-center';
+  return (
+    <StepperContext.Provider value={{ 
+      activeStep, 
+      orientation, 
+      totalSteps, 
+      isLastStep,
+      activeLineClassName 
+    }}>
+      <div className={`flex items-center ${orientation === 'horizontal' ? 'flex-row' : 'flex-col'} ${className}`}>
+        {React.Children.map(children, (child, index) => {
+          if (!React.isValidElement(child)) return null;
+          
+          return (
+            <React.Fragment key={index}>
+              {/* Step with injected index prop */}
+              {React.cloneElement(child as React.ReactElement<any>, { 
+                _stepIndex: index 
+              })}
+              
+              {/* Connector line between steps */}
+              {!isLastStep(index) && orientation === 'horizontal' && (
+                <div className="flex-1 h-1 mx-2">
+                  <div 
+                    className={`h-full w-full transition-all duration-300 ${
+                      index < activeStep 
+                        ? activeLineClassName
+                        : lineClassName
+                    }`}
+                  />
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </StepperContext.Provider>
+  );
+};
 
-    const lineClasses = `${lineClassName} ${orientation === 'vertical' ? 'w-px h-full absolute left-8 top-12' : 'flex-1 border-t-2 -mt-px'}`;
-
-    return (
-      <StepperContext.Provider value={value}>
-        <div
-          {...rest}
-          ref={ref}
-          className={`${baseClasses} ${orientationClasses} ${className}`.trim()}
-          role="tablist"
-        >
-          <div className={lineClasses} />
-          {children}
-        </div>
-      </StepperContext.Provider>
-    );
-  }
-);
-
-Stepper.displayName = 'Stepper';
-
-export { StepperContext };
 export default Stepper;

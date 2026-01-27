@@ -112,7 +112,7 @@ const handlePaymentVerify = async (data: any) => {
 
 
 
-export const handlePayment = async (paymentData: any,bookingData: any,callbackUrl: any) => {
+export const handlePayment = async (paymentData: any, bookingData: any,callbackUrl: any) => {
     try {
 
         console.log(paymentData)

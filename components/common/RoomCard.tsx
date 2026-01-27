@@ -29,7 +29,8 @@ export default function RoomCard({ room, bookingDetails }: any) {
     const roomImages = useMemo(() => room?.images?.slice(0, 5) || [], [room?.images]);
     const roomFeatures = useMemo(() => room?.features?.slice(0, 5) || [], [room?.features]);
     const roomPrice = room?.totalRoomPriceWithoutTax || room?.price;
-    const taxRate = room && room?.taxRate === undefined ?  undefined :room?.taxRate * 100;
+    const taxRate:any = room && room?.taxRate === undefined ?  undefined :room?.taxRate * 100;
+    // const taxRate = room?.taxRate * 100;
     
 
     return (
@@ -125,22 +126,37 @@ export default function RoomCard({ room, bookingDetails }: any) {
                         <div className="price ">
                             <div className='flex items-center gap-2 md:justify-center'>
                                 <Typography variant="h4" color="blue-gray" className='text-center items-center'> ₹{room?.totalRoomPriceWithoutTax || room?.price}</Typography>
-                                <p className='text-sm'>{room?.noOfDays || 1}Night</p>
+                                <p className='text-sm'>{room?.noOfDays || 1} Night</p>
                             </div>
                             <div>
-                                <p className={`text-sm md:text-center ` + (bookingDetails?.noOfAdults !=0 && "text-red-500")  }>
-                                    {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : room.minCapacity} 
-                                    
-                                    {bookingDetails?.noOfAdults !=0 ? "" : ("Adults  | ")}
+                                <p className={'text-sm md:text-center' + (taxRate === undefined ? " text-red-500" : "") } >
+                                {
+                                    taxRate ? (
+                                        <>
+                                            {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : room.minCapacity} Adults {" | "}
 
-                                    {room?.roomType === "DOR" ?
-                                        bookingDetails?.noOfAdults != 0 ?
-                                            (bookingDetails?.noOfAdults || "") + " " +  pluralize(bookingDetails?.noOfAdults, "Bed")
-                                            :
-                                            (room?.minCapacity || "") + " " + pluralize(room?.minCapacity, "Bed")
-                                        :
-                                        (room?.totalRoomsRequired || "") + " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
-                                    }
+                                            {room?.roomType === "DOR" ?
+                                                bookingDetails?.noOfAdults != 0 ?
+                                                    bookingDetails?.noOfAdults + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                    :
+                                                    room?.minCapacity + " " + pluralize(room?.minCapacity, "Bed")
+                                                :
+                                                room?.totalRoomsRequired + " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                            }
+                                        </>
+                                ):
+                                    (<>
+                                         {room?.roomType === "DOR" ?
+                                                bookingDetails?.noOfAdults != 0 ?
+                                                    (bookingDetails?.noOfAdults ?? "") + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                    :
+                                                    (room?.minCapacity ?? "") + " " + pluralize(room?.minCapacity, "Bed")
+                                                :
+                                                (room?.totalRoomsRequired ?? "")+ " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                            }
+                                    </>)
+                                    
+                                }   
                                 </p>
                             </div>
                             <div>
@@ -153,8 +169,11 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             <Link href={ `/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)} >
                                 <Button variant='outlined' >View Details</Button>
                             </Link>
-                            {bookingDetails?.noOfAdults != 0 ?
-                            (<Button disabled={room?.availableRooms != 0 } className='bg-primary cursor-not-allowed!'>Book Now</Button>):
+
+                            {!taxRate ?
+
+                            (<Button disabled={true } className='bg-primary cursor-not-allowed!'>Book Now</Button>):
+
                             (<Link  href={`/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)}>
                                 <Button className='bg-primary'>Book Now</Button>
                             </Link>)

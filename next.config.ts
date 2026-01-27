@@ -3,7 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
-    domains: ["chaardham.s3.ap-south-1.amazonaws.com"],
+    localPatterns: [
+      {
+        pathname: '/images/**',
+        search: '',
+      },
+    ],
+    remotePatterns: [new URL( "https://chaardham.s3.ap-south-1.amazonaws.com/**")],
   },
 };
 

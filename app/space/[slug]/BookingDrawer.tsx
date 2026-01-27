@@ -48,7 +48,7 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
     const [error, setError] = useState<any>("")
 
     const [paymentSummary, setPaymentSummary] = useState<any>({})
-    const [userData, setUserData] = useState({})
+    const [userData, setUserData] = useState(user)
 
     const { register, handleSubmit, reset, watch, formState: { errors }   } = useForm<any>({
         defaultValues: {
@@ -101,9 +101,6 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
         try {
 
             setLoading(true)
-
-
-
 
             // Fetch available slots based on fromDate and toDate
             const { data } = await api.post("/space/check-availibility", {
@@ -163,7 +160,7 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
         const spaceAmount = selectedSlot?.name === "half-day" ? space?.halfDayPrice : space?.fullDayPrice;
         const amountWithoutTax = noOfDays * spaceAmount;
         const taxAmount = calculatePercentageAmount(amountWithoutTax, TAX_RATE); // Pass the tax rate here
-        const amountWithTax = parseFloat(taxAmount) + parseFloat(formatNumber(amountWithoutTax));
+        const amountWithTax = parseFloat(taxAmount) + amountWithoutTax;
 
         const paymentDetails = {
             fromDate: formatDate(fromDate),
@@ -177,7 +174,7 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
 
 
         setPaymentSummary(paymentDetails);
-        setUserData(data)
+        setUserData(data);
 
         // If user filled the form details correctly then next steps
         setStep(step + 1)
@@ -319,7 +316,8 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
 
                     <List className="flex flex-col " >
                         {slots?.map((slot: any, i:number) => (
-                            !selectedSlot?._id && i === 0 && setSelectedSlot(slot),
+                            !selectedSlot?._id && slot?._id === availableSlots?.[0] && setSelectedSlot(slot),
+
                             <ListItem role="link" key={slot._id} disabled={!availableSlots?.includes(slot._id)} onClick={e => setSelectedSlot(slot)}>
                                 <Radio
                                     color="blue"

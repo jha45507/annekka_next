@@ -22,10 +22,10 @@ const RoomBookingReceipt = ({ id }: any) => {
 
     }, [data])
 
-    console.log(booking)
+    console.log(booking,  " RoomBookingReceipt")
 
     return (
-        <div className='absolute w-full min-h-full bg-white z-50 top-0 p-4'>
+        <div className='absolute w-full min-h-full bg-white z-50 top-0'>
             <div className="relative bg-transparent p-5 max-w-4xl mx-auto border-2 border-black">
 
                 <header className=" mb-6 flex flex-col gap-0 ">

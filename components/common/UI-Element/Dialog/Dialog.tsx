@@ -2,6 +2,7 @@
 "use client";
 
 import React, { createContext, useEffect, forwardRef } from 'react';
+import { createPortal } from 'react-dom';
 
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
@@ -27,6 +28,7 @@ interface DialogProps extends React.HTMLAttributes<HTMLDivElement> {
   };
   className?: string;
   children: React.ReactNode;
+  zIndex?: number; // Add this prop
 }
 
 const Dialog = forwardRef<HTMLDivElement, DialogProps>(
@@ -34,11 +36,12 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
     {
       open,
       handler,
-      size = 'md',
+      size = 'xl',
       dismiss = { escapeKey: true, outsidePress: true },
       animate,
       className = '',
       children,
+      zIndex = 9999, // Default high z-index
       ...rest
     },
     ref
@@ -78,13 +81,14 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
 
     if (!open) return null;
 
-    const backdropClasses = 'fixed inset-0 z-[999] grid size-full place-items-center bg-black/60 backdrop-blur-sm transition-opacity';
+    const backdropClasses = 'fixed inset-0 grid size-full place-items-center bg-black/60 backdrop-blur-sm transition-opacity';
     const containerClasses = `relative m-4 w-full ${sizeClasses[size]} rounded-lg bg-white font-sans text-base font-light leading-relaxed text-blue-gray-500 antialiased shadow-2xl`;
 
-    return (
+    const dialogContent = (
       <DialogContext.Provider value={{ open, handler }}>
         <div
           className={backdropClasses}
+          style={{ zIndex }} // Apply dynamic z-index
           onClick={handleBackdropClick}
           role="dialog"
           aria-modal="true"
@@ -100,6 +104,11 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
         </div>
       </DialogContext.Provider>
     );
+
+    // Render to document.body using portal
+    return typeof window !== 'undefined' 
+      ? createPortal(dialogContent, document.body)
+      : null;
   }
 );
 

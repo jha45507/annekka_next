@@ -46,7 +46,7 @@ const RoomList = () => {
 
   useEffect(() => {
     if (data) {
-      const filteredAvailableRooms = data?.data.availableRooms.filter((room:any) =>
+      const filteredAvailableRooms = data?.data.availableRooms.filter((room: any) =>
         breakfastActiveTab === "with-brekfast" ? room?.breakfastAllowed : !room?.breakfastAllowed
       );
       const filteredOtherRooms = data?.data.otherRooms.filter((room: any) =>
@@ -71,7 +71,7 @@ const RoomList = () => {
         <TopFilter2 bookingDetails={bookingDetails} setBookingDetails={setBookingDetails} />
       </div>
       <div className="wrapper">
-        <Tabs value={breakfastActiveTab} onChange={(value: any) => setBreakfastActiveTab(value)}>
+        <Tabs value={breakfastActiveTab} onChange={(value) => setBreakfastActiveTab(value)}>
           <TabsHeader className="mt-10"
             indicatorProps={{
               className: "bg-primary",

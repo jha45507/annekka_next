@@ -32,7 +32,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
     }, [openBookingDialog, user])
 
     const handleInputChange = (index: any, field: any, value: any) => {
-        setGuestDetails((prev:any) => {
+        setGuestDetails((prev: any) => {
             const updatedGuests = [...prev];
             updatedGuests[index] = {
                 ...updatedGuests[index],
@@ -116,7 +116,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
     }
 
     return (
-        <div>
+        <div >
             <Card className='w-full'>
                 <CardBody className='flex flex-col gap-2'>
                     <h1 className='heading-md text-primary'>
@@ -146,7 +146,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
                     </div>
 
                     {/* Un-comment to add breakfast option [on backend work on calculate room price file and it will start working.] */}
-                    <div className='flex gap-3 mt-2'>
+                    {/* <div className='flex gap-3 mt-2'>
                         {
                             !breakfast ? (
                                 <Button className='bg-primary px-2 py-1 text-white font-normal text-sm flex items-center gap-2' size='sm' onClick={e => setBreakfast(roomData?.noOfAdults)}> Breakfast {" "}
@@ -158,7 +158,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
 
                         }
 
-                    </div>
+                    </div> */}
 
 
                     {/* Show this only when the room is available. */}
@@ -235,220 +235,220 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
                 </CardBody>
             </Card>
             {/* Booking form for payment. */}
-            <Dialog open={openBookingDialog} handler={() => setOpenBookingDialog(!openBookingDialog)} className='min-h-[50vh] max-h-[90vh] overflow-y-scroll' dismiss={{
-                enabled: false
-            }}>
-                <DialogHeader className="relative m-0 block">
+            {openBookingDialog &&
+                <Dialog zIndex={9999} open={openBookingDialog} handler={() => setOpenBookingDialog(!openBookingDialog)} className='min-h-[50vh] max-h-[100vh]! overflow-y-auto' dismiss={{
+                    enabled: false
+                }}>
+                    <DialogHeader className="relative m-0 block z-50 ">
 
-                    <Typography variant="h4" color="blue-gray">
-                        {roomData?.name}
-                    </Typography>
+                        <div className="w-full">
+                            <Typography variant="h4" color="blue-gray">
+                                {roomData?.name}
+                            </Typography>
 
-                    <div>
-                        <Typography variant='small'>
-                            {roomData?.noOfDays} {pluralize(roomData?.noOfDays, "Night")} {" | "}
+                            <div>
+                                <Typography variant='small'>
+                                    {roomData?.noOfDays} {pluralize(roomData?.noOfDays, "Night")} {" | "}
 
-                            {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity} Adults {" | "}, {roomData?.children} Children {" | "}
+                                    {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity} Adults {" | "}, {roomData?.children} Children {" | "}
 
-                            {roomData?.slug === "dormitory" ?
-                                bookingDetails?.noOfAdults != 0 ?
-                                    bookingDetails?.noOfAdults + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
-                                    :
-                                    roomData?.minCapacity + " " + pluralize(roomData?.minCapacity, "Bed")
-                                :
-                                roomData?.totalRoomsRequired + " " + pluralize(roomData?.totalRoomsRequired, "Room") || pluralize(1, "Room")
-                            }
-                            {/* {noOfRoomOrBed} */}
-                        </Typography>
-                    </div>
-
-                    <Stepper
-                        className='mt-6  mx-auto'
-                        activeLineClassName="bg-primary"
-                        activeStep={activeStep}
-
-                    >
-                        <Step className='cursor-pointer' onClick={() => setActiveStep(0)}
-                            activeClassName="!bg-primary"
-                            completedClassName="!bg-primary"
-                        >
-
-                            1
-
-                            <div className="absolute left-0  -bottom-[1.6rem] w-max text-center">
-                                {/* <Typography
-                                    variant="h6"
-                                    color={activeStep === 0 ? "blue-gray" : "gray"}
-                                >
-                                    Details
-                                </Typography> */}
-
-                            </div>
-                        </Step>
-                        <Step className='cursor-pointer text-white'
-                            activeClassName="!bg-primary"
-                            completedClassName="!bg-primary"
-                        >
-                            2
-                            <div className="absolute right-0 -bottom-[1.6rem] w-max text-center">
-                                {/* <Typography
-                                    variant="h6"
-                                    color={activeStep === 0 ? "blue-gray" : "gray"}
-                                >
-                                    Payment
-                                </Typography> */}
-
-                            </div>
-                        </Step>
-                        {/* <Step className='!bg-primary text-white' onClick={() => setActiveStep(2)}>3</Step> */}
-                    </Stepper>
-
-
-                    {/* This icon is for close the modal */}
-                    <IconButton
-                        size="sm"
-                        variant="text"
-                        className="!absolute right-3.5 top-3.5"
-                        onClick={e => setOpenBookingDialog(!openBookingDialog)}
-                    >
-                        <IoMdClose className="h-4 w-4 stroke-2" />
-                    </IconButton>
-
-                </DialogHeader>
-                {
-                    activeStep === 0 ? (
-                        <DialogBody>
-
-                            <div className=''>
-
-                                {/* <h2 className='heading-sm'>Guest Details:</h2> */}
-                                <Typography variant="h5" color="blue-gray">
-                                    Fill Guest Details:
+                                    {roomData?.slug === "dormitory" ?
+                                        bookingDetails?.noOfAdults != 0 ?
+                                            bookingDetails?.noOfAdults + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                            :
+                                            roomData?.minCapacity + " " + pluralize(roomData?.minCapacity, "Bed")
+                                        :
+                                        roomData?.totalRoomsRequired + " " + pluralize(roomData?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                    }
+                                    {/* {noOfRoomOrBed} */}
                                 </Typography>
-
-                                <div className='flex gap-5 mt-5'>
-                                    <label htmlFor="phone" className='w-full text-black text-nowrap flex items-center gap-2'>Phone:
-                                        <input type="text" placeholder='' value={guestDetails[0]?.phone as string} className="para-sm outline-none border-b border-gray-500 w-full" onChange={(e) => handleInputChange(0, "phone", e.target.value)} />
-                                    </label>
-                                    <label htmlFor="email" className='w-full text-black text-nowrap flex items-center gap-2'>Email:
-                                        <input type="email" placeholder='' value={guestDetails[0]?.email} className="para-sm outline-none border-b border-gray-500 w-full" onChange={(e) => handleInputChange(0, "email", e.target.value)} />
-                                    </label>
-                                </div>
-                                {/* bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity */}
-                                <div className="mt-5 flex flex-col gap-8">
-                                    {/* {[...new Array(Number(roomData?.noOfAdults || 0))]?.map((_, i) => { */}
-                                    {[...new Array(Number(bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity || 0))]?.map((_, i: number) => {
-                                        return (
-                                            <div key={i} className="flex items-center gap-5">
-                                                <label htmlFor={`name-${i}`} className="text-black text-nowrap">
-                                                    Adult {i + 1}:
-                                                </label>
-                                                <input
-                                                    type="text"
-                                                    placeholder="Name"
-                                                    name="name"
-                                                    id={`name-${i}`}
-                                                    value={guestDetails[i]?.name}
-                                                    className="para-sm outline-none border-b border-gray-500 w-full"
-                                                    onChange={(e) => handleInputChange(i, "name", e.target.value)}
-                                                />
-                                                <input
-                                                    type="number"
-                                                    placeholder="Age"
-                                                    name="age"
-                                                    value={guestDetails[i]?.age}
-                                                    className="para-sm outline-none w-[50px] md:w-[80px] border-b border-gray-500"
-                                                    onChange={(e) => handleInputChange(i, "age", e.target.value)}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-
-                                <Button className='w-full mt-5 bg-primary' onClick={e => setActiveStep(1)} disabled={!isRoomAvailable}>NEXT</Button>
-
-
-                            </div>
-                        </DialogBody>
-                    ) : (
-                        <DialogBody>
-
-                            <div className='flex flex-col sm:flex-col justify-between gap-3'>
-                                <div className='flex gap-3'>
-                                    <p className='para-sm !font-medium'>Check In:</p>
-                                    <p className='para-sm'> {formatDate(bookingDetails?.checkInDate)},  02:00PM </p>
-                                </div>
-                                {/* <p className='para-sm'><b>To</b></p> */}
-                                <div className='flex gap-3'>
-                                    <p className='para-sm !font-medium'>Check Out:</p>
-                                    <p className='para-sm'>  {formatDate(bookingDetails?.checkOutDate)},  11:00AM </p>
-                                </div>
                             </div>
 
-                            <div className='price-table mt-5 '>
-                                <div className='flex items-center justify-between border-b p-2'>
-                                    <p>
-                                        {roomData?.slug === "dormitory" ? roomData?.noOfAdults + " " + pluralize(roomData?.noOfAdults, "Bed") : roomData?.totalRoomsRequired + " " + pluralize(roomData?.totalRoomsRequired, "Room") || pluralize(1, "Room")
-                                        }
-                                        {" x "}
-                                        {roomData?.noOfDays} {pluralize(roomData?.noOfDays, "Night")}
-                                    </p>
+                            <Stepper
+                                className='mt-6  mx-auto'
+                                activeLineClassName="bg-primary"
+                                activeStep={activeStep}>
 
-                                    <p>₹{formatNumber(roomData?.totalRoomPriceWithoutTax)}</p>
+                                <Step className='cursor-pointer' onClick={() => setActiveStep(0)}
+                                    activeClassName="!bg-primary"
+                                    completedClassName="!bg-primary"> 1
+
+                                    <div className="absolute left-0  -bottom-[1.6rem] w-max text-center">
+                                        {/* <Typography
+                                        variant="h6"
+                                        color={activeStep === 0 ? "blue-gray" : "gray"}
+                                    >
+                                        Details
+                                    </Typography> */}
+
+                                    </div>
+                                </Step>
+                                <Step className='cursor-pointer text-white'
+                                    activeClassName="!bg-primary"
+                                    completedClassName="!bg-primary"
+                                >
+                                    2
+                                    <div className="absolute right-0 -bottom-[1.6rem] w-max text-center">
+                                        {/* <Typography
+                                        variant="h6"
+                                        color={activeStep === 0 ? "blue-gray" : "gray"}
+                                    >
+                                        Payment
+                                    </Typography> */}
+
+                                    </div>
+                                </Step>
+                                {/* <Step className='!bg-primary text-white' onClick={() => setActiveStep(2)}>3</Step> */}
+                            </Stepper>
+                        </div>
+
+
+                        {/* This icon is for close the modal */}
+                        <IconButton
+                            size="sm"
+                            variant="text"
+                            className="!absolute right-3.5 top-3.5"
+                            onClick={e => setOpenBookingDialog(!openBookingDialog)}
+                        >
+                            <IoMdClose className="h-4 w-4 stroke-2" />
+                        </IconButton>
+
+                    </DialogHeader>
+                    {
+                        activeStep === 0 ? (
+                            <DialogBody>
+
+                                <div className=''>
+
+                                    {/* <h2 className='heading-sm'>Guest Details:</h2> */}
+                                    <Typography variant="h5" color="blue-gray">
+                                        Fill Guest Details:
+                                    </Typography>
+
+                                    <div className='flex gap-5 mt-5'>
+                                        <label htmlFor="phone" className='w-full text-black text-nowrap flex items-center gap-2'>Phone:
+                                            <input type="text" placeholder='' value={guestDetails[0]?.phone as string} className="para-sm outline-none border-b border-gray-500 w-full" onChange={(e) => handleInputChange(0, "phone", e.target.value)} />
+                                        </label>
+                                        <label htmlFor="email" className='w-full text-black text-nowrap flex items-center gap-2'>Email:
+                                            <input type="email" placeholder='' value={guestDetails[0]?.email} className="para-sm outline-none border-b border-gray-500 w-full" onChange={(e) => handleInputChange(0, "email", e.target.value)} />
+                                        </label>
+                                    </div>
+                                    {/* bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity */}
+                                    <div className="mt-5 flex flex-col gap-8">
+                                        {/* {[...new Array(Number(roomData?.noOfAdults || 0))]?.map((_, i) => { */}
+                                        {[...new Array(Number(bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity || 0))]?.map((_, i: number) => {
+                                            return (
+                                                <div key={i} className="flex items-center gap-5">
+                                                    <label htmlFor={`name-${i}`} className="text-black text-nowrap">
+                                                        Adult {i + 1}:
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Name"
+                                                        name="name"
+                                                        id={`name-${i}`}
+                                                        value={guestDetails[i]?.name}
+                                                        className="para-sm outline-none border-b border-gray-500 w-full"
+                                                        onChange={(e) => handleInputChange(i, "name", e.target.value)}
+                                                    />
+                                                    <input
+                                                        type="number"
+                                                        placeholder="Age"
+                                                        name="age"
+                                                        value={guestDetails[i]?.age}
+                                                        className="para-sm outline-none w-[50px] md:w-[80px] border-b border-gray-500"
+                                                        onChange={(e) => handleInputChange(i, "age", e.target.value)}
+                                                    />
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                    <Button className='w-full mt-5 bg-primary' onClick={e => setActiveStep(1)} disabled={!isRoomAvailable}>NEXT</Button>
+
+
+                                </div>
+                            </DialogBody>
+                        ) : (
+                            <DialogBody>
+
+                                <div className='flex flex-col sm:flex-col justify-between gap-3'>
+                                    <div className='flex gap-3'>
+                                        <p className='para-sm !font-medium'>Check In:</p>
+                                        <p className='para-sm'> {formatDate(bookingDetails?.checkInDate)},  02:00PM </p>
+                                    </div>
+                                    {/* <p className='para-sm'><b>To</b></p> */}
+                                    <div className='flex gap-3'>
+                                        <p className='para-sm !font-medium'>Check Out:</p>
+                                        <p className='para-sm'>  {formatDate(bookingDetails?.checkOutDate)},  11:00AM </p>
+                                    </div>
                                 </div>
 
-                                {
-                                    breakfast ? (
-                                        <div className='flex items-center justify-between border-b p-2'>
-                                            <p> Breakfast</p>
-                                            <p>₹{formatNumber(roomData?.totalBreakfastPriceWithoutTax)}</p>
-                                        </div>
+                                <div className='price-table mt-5 '>
+                                    <div className='flex items-center justify-between border-b p-2'>
+                                        <p>
+                                            {roomData?.slug === "dormitory" ? roomData?.noOfAdults + " " + pluralize(roomData?.noOfAdults, "Bed") : roomData?.totalRoomsRequired + " " + pluralize(roomData?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                            }
+                                            {" x "}
+                                            {roomData?.noOfDays} {pluralize(roomData?.noOfDays, "Night")}
+                                        </p>
 
-                                    ) : null
-                                }
-                                <div className='flex items-center justify-between border-b p-2'>
-                                    <p> {roomData?.taxRate * 100}% Tax</p>
-                                    <p>₹{formatNumber(totalTaxAmount)}</p>
-                                </div>
-
-
-                                <div className='flex items-center justify-between border-b p-2 bg-red-50 mt-2'>
-                                    <p> Total Price To Pay</p>
-                                    <p>₹{formatNumber(totalAmountWithTax)}</p>
-                                </div>
-
-
-
-                                <div className='mt-5 '>
-
-                                    <Checkbox
-                                        label={
-                                            
-                                             "GST Number"
-                                        
-                                        }
-                                        containerProps={{
-                                            className: "-mt-1",
-                                        }}
-                                        onChange={(e) => setShowGSTField(e.target.checked)}
-                                    />
+                                        <p>₹{formatNumber(roomData?.totalRoomPriceWithoutTax)}</p>
+                                    </div>
 
                                     {
-                                        showGSTField && (
+                                        breakfast ? (
+                                            <div className='flex items-center justify-between border-b p-2'>
+                                                <p> Breakfast</p>
+                                                <p>₹{formatNumber(roomData?.totalBreakfastPriceWithoutTax)}</p>
+                                            </div>
 
-                                            <input type="text" placeholder="GST number" className='outline-none border-b border-gray-400 para-sm w-full py-1 px-2 rounded-md ' maxLength={15} value={GSTNumber} onChange={e => setGSTNumber(e.target.value?.toUpperCase())} />
-                                        )
+                                        ) : null
                                     }
+                                    <div className='flex items-center justify-between border-b p-2'>
+                                        <p> {roomData?.taxRate * 100}% Tax</p>
+                                        <p>₹{formatNumber(totalTaxAmount)}</p>
+                                    </div>
+
+
+                                    <div className='flex items-center justify-between border-b p-2 bg-red-50 mt-2'>
+                                        <p> Total Price To Pay</p>
+                                        <p>₹{formatNumber(totalAmountWithTax)}</p>
+                                    </div>
+
+
+
+                                    <div className='mt-5 '>
+
+                                        <Checkbox
+                                            label={
+
+                                                "GST Number"
+
+                                            }
+                                            containerProps={{
+                                                className: "-mt-1",
+                                            }}
+                                            onChange={(e) => setShowGSTField(e.target.checked)}
+                                        />
+
+                                        {
+                                            showGSTField && (
+
+                                                <input type="text" placeholder="GST number" className='outline-none border-b border-gray-400 para-sm w-full py-1 px-2 rounded-md ' maxLength={15} value={GSTNumber} onChange={e => setGSTNumber(e.target.value?.toUpperCase())} />
+                                            )
+                                        }
+                                    </div>
+
+                                    <Button className='w-full mt-5 bg-primary' onClick={handleBooking} disabled={!isRoomAvailable}>{isRoomAvailable ? " Pay Now" : "Not available"}</Button>
+
+
                                 </div>
-
-                                <Button className='w-full mt-5 bg-primary' onClick={handleBooking} disabled={!isRoomAvailable}>{isRoomAvailable ? " Pay Now" : "Not available"}</Button>
-
-
-                            </div>
-                        </DialogBody>
-                    )
-                }
-            </Dialog>
+                            </DialogBody>
+                        )
+                    }
+                </Dialog>
+            }
             {/* PriceBreakdown modal */}
             <PriceBreakdownModal bookingDetails={bookingDetails} setOpenPriceBreakdownModal={setOpenPriceBreakdownModal} openPriceBreakdownModal={openPriceBreakdownModal} roomData={roomData} totalTaxAmount={totalTaxAmount} totalAmountWithTax={totalAmountWithTax} breakfast={breakfast} />
         </div>

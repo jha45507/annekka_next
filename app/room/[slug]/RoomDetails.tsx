@@ -18,7 +18,7 @@ const RoomDetails = ({slug}: any) => {
     const [loading, setLoading] = useState(false);
     const state =  useBookingStore(
     (state) => state.bookingDetails
-  );;
+  );
 
     const today = new Date();
     today.setHours(12, 0, 0, 0); // Set check-in time to today 12 PM

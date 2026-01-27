@@ -12,15 +12,12 @@ interface PageProps {
 }
 
 export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
-   const { slug } = await params;
 
   const h = await headers();
   const fullUrl = h.get("x-full-url");
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
-    const response = await fetch( `${BackendURI}/room/check-individual-availability?slug=${slug}`, { next: { revalidate: 3600 } });
-    const data = await response.json();
-    console.log(data?.data)
-    const pageData = data?.data
+
+    const pageData: any = {};
 
   return {
     title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",

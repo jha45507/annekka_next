@@ -18,7 +18,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 
   const h = await headers();
   const fullUrl = h.get("x-full-url");
-  console.log(BackendURI)
+
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 3600 } });
     const data = await response.json();

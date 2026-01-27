@@ -18,6 +18,7 @@ import publicAssets from '@/utils/publicApi'
 import Link from 'next/link'
 import { Card, CardBody, Button } from './UI-Element'
 import { formatNumber } from '@/utils/formatNumber'
+import { useSpaceBookingStore } from '@/context/spaceBookingStore'
 
 export default function BookSpaceComponent() {
     const url = `/space?site=annekaa`
@@ -50,6 +51,10 @@ const SpaceCard = ({ data }: any) => {
 
     const roomImages = useMemo(() => data?.images?.slice(0, 5) || [], [data?.images]);
     const roomFeatures = useMemo(() => data?.features?.slice(0, 5) || [], [data?.features]);
+
+        const setBookingDetails = useSpaceBookingStore(
+            (state) => state.setSpaceBookingDetails
+        );
 
     return (
         <Link href={`/space/${data?.slug}`}>
@@ -123,11 +128,11 @@ const SpaceCard = ({ data }: any) => {
                         <h2 className='heading-md text-primary! text-center'> ₹{formatNumber(data?.halfDayPrice ? data?.halfDayPrice : data?.fullDayPrice)}</h2>
                         
                         <div className='flex items-center justify-center space-x-1'>
-                            {/* <Link href={`/space/${data?.slug}`} state={{ data }}> */}
-                                <Button className='bg-primary'>View Deatils</Button>
+                            {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)} }> */}
+                                <Button className='bg-primary' onClick={() => setBookingDetails(data)}>View Deatils</Button>
                             {/* </Link> */}
-                            {/* <Link href={`/space/${data?.slug}`} state={{ data }}> */}
-                                <Button className='bg-primary'>Book</Button>
+                            {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)}}> */}
+                                <Button className='bg-primary' onClick={() => setBookingDetails(data)}>Book</Button>
                             {/* </Link> */}
                         </div>
                     </CardBody>

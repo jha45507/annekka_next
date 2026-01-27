@@ -91,7 +91,6 @@ export default async function page( {params}:PageProps) {
   const backendUrl = BackendURI;
     const {slug} = await params
 
-  console.log(backendUrl," ", slug)
     const req = await fetch(`${backendUrl}/page/slug/${slug}?pageFor=annekaa`, {next: { revalidate: 3600 },})
     const data = await req.json();
     const pageData = data?.data
