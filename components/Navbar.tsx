@@ -48,7 +48,7 @@ const Navbar = () => {
 
                     <div className='flex flex-col  items-end md:hidden  '>
                         <Link href={"https://www.chaardham.in"}>
-                            <img src="/images/chaardham-logo.png" alt="chardham logo" className='w-[150px]' />
+                            <img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px]' />
                         </Link>
                     </div>
 
@@ -160,7 +160,7 @@ const Navbar = () => {
                         <div className=' hidden md:flex  flex-col  items-end   '>
                             <span className=' font-[400] hidden sm:block'>Adjacent to</span>
                             <Link href={"https://www.chaardham.in"}>
-                                <img src="/images/chaardham-logo.png" alt="chardham logo" className='w-[150px] ' />
+                                <img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px] ' />
                             </Link>
                         </div>
                         <div className='hidden md:block'>

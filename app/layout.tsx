@@ -33,7 +33,7 @@ const Organization = {
   "@type": "Organization",
   "name": "Annekaa Heights",
   "url": " https://www.annekaaheights.com/",
-  "logo": "https://www.annekaaheights.com/logo/AHlogo.png",
+  "logo": "https://www.annekaaheights.com/logo/annekaa-heights-logo.png",
   "sameAs": [
     "https://x.com/Annekaa_Heights",
     " https://www.instagram.com/annekaaheights/",
@@ -43,8 +43,8 @@ const Organization = {
 }
 
 export const metadata: Metadata = {
-  title: "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
-     description: "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
+     title: "Annekaa Heights | Spiritual Retreat & Wellness Center",
+     description: "Welcome to Annekaa Heights, a premier spiritual retreat center offering yoga, meditation, wellness programs, and comfortable accommodations in a serene environment.",
  
      alternates: {
        canonical: "https://www.annekaaheights.com",
@@ -61,12 +61,12 @@ export const metadata: Metadata = {
        url:"https://www.annekaaheights.com",
        siteName: "Annekaa Heights",
  
-       title: "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
-       description: "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
+       title: "Annekaa Heights | Spiritual Retreat & Wellness Center",
+       description: "Welcome to Annekaa Heights, a premier spiritual retreat center offering yoga, meditation, wellness programs, and comfortable accommodations in a serene environment.",
  
        images: [
          {
-           url: "https://www.annekaaheights.com/images/herobanner/2.jpg",
+           url: "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
            width: 1200,
            height: 630,
          },
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
      twitter: {
        card: "summary_large_image",
        site: "@Annekaa_Heights",
-       title:"Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
-       description: "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
-       images:[ "https://www.annekaaheights.com/images/herobanner/2.jpg ","https://www.annekaaheights.com/logo/AHlogo.png"],
+       title: "Annekaa Heights | Spiritual Retreat & Wellness Center",
+       description: "Welcome to Annekaa Heights, a premier spiritual retreat center offering yoga, meditation, wellness programs, and comfortable accommodations in a serene environment.",
+        images:[ "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg ","https://www.annekaaheights.com/logo/annekaa-heights-logo.png"],
      },
  
      keywords:[

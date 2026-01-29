@@ -53,7 +53,7 @@ export default function page() {
     return (
         <div>
 
-            <BannerPrimary url={"/images/spiritualshow/hero.webp"} phoneUrl={"/images/spiritualshow/mHero.jpg"} />
+            <BannerPrimary url={"/images/spiritualshow/spiritual-show-annekaa-heights.webp"} alt="Spiritual show at Annekaa Heights featuring cultural performances" phoneUrl={"/images/spiritualshow/mHero.jpg"} />
             <div className='wrapper'>
 
                 <div className=' mt-20 '>

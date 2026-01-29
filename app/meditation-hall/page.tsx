@@ -42,39 +42,57 @@ export default function page() {
    const facilities = [
     {
       title: "Reduces stress and anxiety",
-      desc: "Meditation helps calm the mind and body, reducing stress hormones like corsol."
+      desc: "Meditation helps calm the mind and body, reducing stress hormones like corsol.",
+      img: "reduces-stress-and-anxiety.webp",
+      alt: "Peaceful meditation space Annekaa Heights"
     },
     {
       title: "Improved sleep",
-      desc: "Regular meditation can lead to beer sleep quality, duraon, and depth."
+      desc: "Regular meditation can lead to beer sleep quality, duraon, and depth.",
+      img: "improved-sleep.webp",
+      alt: "Annekaa Heights meditation room"
     },
     {
       title: "Increased focus and concentration",
-      desc: "Meditation improves aenon and mental clarity, making it easier to stay focused."
+      desc: "Meditation improves aenon and mental clarity, making it easier to stay focused.",
+      img: "increased-focus-and-concentration.webp",
+      alt: "Serene meditation hall for guests at Annekaa Heights"
     },
     {
       title: "Boosted mood",
-      desc: "Meditation can increase the producon of neurotransmiers like serotonin, which helps alleviate depression and anxiety."
+      desc: "Meditation can increase the producon of neurotransmiers like serotonin, which helps alleviate depression and anxiety.",
+      img: "boosted-mood.webp",
+      alt: "Quiet meditation area at Annekaa Heights Vrindavan"
     },
     {
       title: "Enhanced self-awareness",
-      desc: "Meditation helps develop a greater understanding of yourself, your thoughts, and your emoons."
+      desc: "Meditation helps develop a greater understanding of yourself, your thoughts, and your emoons.",
+      img: "Enhanced-self-awareness.webp",
+      alt: "Wellness meditation hall Annekaa Heights, Vrindavan"
     },
     {
       title: " Improves emotional regulation",
-      desc: "Meditation teaches you to manage emoons and respond to challenging."
+      desc: "Meditation teaches you to manage emoons and respond to challenging.",
+      img: "Improves-emotional-regulation.webp",
+      alt: "Tranquil meditation space for relaxation in Vrindavan"
     },
     {
-      title: " Strengthens relationships",
-      desc: "By being more present and aware, Meditation can improve interpersonal connecons and relaonships."
+      title: "Strengthens relationships",
+      desc: "By being more present and aware, Meditation can improve interpersonal connecons and relaonships.",
+      img: "Strengthens-relationships.webp",
+      alt: "Guest House Meditation Hall"
     },
     {
       title: "Improved physical health",
-      desc: "Meditation has been linked to lower blood pressure, reduced chronic pain, and a stronger immune system."
+      desc: "Meditation has been linked to lower blood pressure, reduced chronic pain, and a stronger immune system.",
+      img: "Improved-physical-health.webp",
+      alt: "How meditation can inprove your Physical Health"
     },
     {
       title: "Increased gray matter in the brain",
-      desc: "Meditationcan lead to increased gray maer in areas of the brain associated with aenon, emoon regulaon, and memory."
+      desc: "Meditationcan lead to increased gray maer in areas of the brain associated with aenon, emoon regulaon, and memory.",
+      img: "Increased-gray-matter-in-the-brain.webp",
+      alt: "Best space for mediation in Vrindavan"
     },
 
   ]
@@ -91,7 +109,7 @@ export default function page() {
         <meta name="twitter:url" content={window.location.href} />
       </Helmet> */}
 
-      <BannerPrimary url={"/images/meditation/hero.webp"} phoneUrl={"/images/meditation/mHero.jpg"} />
+      <BannerPrimary url={"/images/meditation/spiritual-show-annekaa-heights.webp"} alt="Spiritual show at Annekaa Heights featuring cultural performances" phoneUrl={"/images/meditation/mHero.jpg"} />
 
 
       <div className='wrapper'>
@@ -120,7 +138,7 @@ export default function page() {
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-10'>
             {facilities?.map((facility, i) => {
               return <div key={i} className='shadow p-1 rounded-sm'>
-                <img src={`/images/meditation/${i + 1}.webp`} alt="" className='w-full' />
+                <img src={`/images/meditation/${facility.img}`} alt={facility.alt} className='w-full' />
                 <p className='para-sm text-center mt-1'>{facility.title}</p>
               </div>
             })}

@@ -15,7 +15,7 @@ const BlogHelmet = ({ blogData, slug, assetUrl }) => {
             <meta property="article:publisher" content="https://www.facebook.com/annekaaheights" />
             <meta property="og:title" content={blogData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes"} />
             <meta property="og:description" content={blogData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services."} />
-            <meta property="og:image" content={blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/2.jpg"} />
+            <meta property="og:image" content={blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg"} />
             
             {/* Twitter Meta Tags */}
             <meta name="twitter:card" content="summary_large_image" />
@@ -24,7 +24,7 @@ const BlogHelmet = ({ blogData, slug, assetUrl }) => {
             <meta name="twitter:url" content={`https://www.annekaaheights.com/blog/${slug}`} />
             <meta name="twitter:title" content={blogData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes"} />
             <meta name="twitter:description" content={blogData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services."} />
-            <meta name="twitter:image" content={blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/2.jpg"} />
+            <meta name="twitter:image" content={blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg"} />
 
             
             {/* Article Schema */}
@@ -38,7 +38,7 @@ const BlogHelmet = ({ blogData, slug, assetUrl }) => {
                 },
                 "headline": blogData?.metaTitle || blogData?.title || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
                 "description": blogData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
-                "image": blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/2.jpg",
+                "image": blogData?.thumbnail ? `${assetUrl}${blogData?.thumbnail}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
                 "author": {
                     "@type": "Person",
                     "name": blogData?.author?.name || "Annekaa Heights",
@@ -49,7 +49,7 @@ const BlogHelmet = ({ blogData, slug, assetUrl }) => {
                     "name": "Annekaa Heights",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://www.annekaaheights.com/logo/AHlogo.png"
+                        "url": "https://www.annekaaheights.com/logo/annekaa-heights-logo.png"
                     }
                 },
                 "datePublished": blogData?.createdAt ? new Date(blogData.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],

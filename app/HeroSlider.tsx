@@ -13,10 +13,10 @@ import Link from 'next/link';
 
 export default function HeroSlider() {
     const images = [
-        '/images/herobanner/2.jpg',
-        '/images/herobanner/1.jpg',
-        '/images/herobanner/3.jpg',
-        '/images/hall/space_banner.jpg'
+        '/images/herobanner/book-annekaa-heights-now.jpg',
+        '/images/herobanner/guesthouse-facade.jpg',
+        '/images/herobanner/annekaa-heights-comfortable-rooms.jpg',
+        '/images/hall/vrindavan-banquet-halls.jpg'
     ];
 
     const mImages = [
@@ -24,6 +24,14 @@ export default function HeroSlider() {
         '/images/herobanner/m2.jpg',
         '/images/herobanner/m3.jpg',
         // '/images/hall/space_banner.jpg'
+    ];
+
+    const altTexts = [
+        'Enjoy serene views in vrindavan',
+        'Book your stay at Annekaa Heights',
+        'Start your spiritual journey in Vrindavan',
+        'Annekaa Heights, A Blissful Retreat for Spiritual Escapes',
+        'Wedding and Reception banquet halls in Vrindavan'
     ];
 
     return (
@@ -44,7 +52,7 @@ export default function HeroSlider() {
                         <SwiperSlide key={index}>
                             <Link href={image === "/images/hall/space_banner.jpg" ? "/space-booking" : "/rooms"}>
                             {/* <Link to={image === "/images/hall/space_banner.jpg" ? "/space" : "/rooms"}> */}
-                                <img className="w-full h-auto object-cover" src={image} alt={`Slide ${index + 1}`} />
+                                <img className="w-full h-auto object-cover" src={image} alt={altTexts[index+1]} />
                             </Link>
                         </SwiperSlide>
                     ))}

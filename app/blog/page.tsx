@@ -10,10 +10,9 @@ export async function generateMetadata( parent: ResolvingMetadata): Promise<Meta
     const h = await headers();
     const fullUrl = h.get("x-full-url");
 
-    const parentMeta = await parent
     return{
-        title: "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
-     description: "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
+      title: "Blog Annekaa Heights",
+      description: "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
  
      alternates: {
        canonical: fullUrl || "https://www.annekaaheights.com",

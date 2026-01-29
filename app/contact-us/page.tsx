@@ -17,21 +17,21 @@ export async function generateMetadata( { params,  }: PageProps,  parent: Resolv
   const fullUrl = h.get("x-full-url");
 
   return {
-    title: 'Contact Us at Annekaa Heights for Inquiries and Bookings',
-    description: "Get in touch with us at Annekaa Heights for inquiries, bookings, or more information.Our team is happy to assist you with any questions you may have.",
+    title: 'Contact Annekaa Heights | Book Your Spiritual Retreat',
+    description: "Get in touch with Annekaa Heights for reservations, inquiries, and booking information. Contact us for your spiritual journey and wellness retreat experience.",
     alternates: {
       canonical: fullUrl,
     },
 
      openGraph: OpenGraph({
-      title: 'Contact Us at Annekaa Heights for Inquiries and Bookings',
-      description: "Get in touch with us at Annekaa Heights for inquiries, bookings, or more information.Our team is happy to assist you with any questions you may have.",
+      title: 'Contact Annekaa Heights | Book Your Spiritual Retreat',
+      description: "Get in touch with Annekaa Heights for reservations, inquiries, and booking information. Contact us for your spiritual journey and wellness retreat experience.",
       url: fullUrl || "https://www.annekaaheights.com",
     }),
 
     twitter: TwitterMeta({
-      title: 'Contact Us at Annekaa Heights for Inquiries and Bookings',
-      description: "Get in touch with us at Annekaa Heights for inquiries, bookings, or more information.Our team is happy to assist you with any questions you may have.",
+      title: 'Contact Annekaa Heights | Book Your Spiritual Retreat',
+      description: "Get in touch with Annekaa Heights for reservations, inquiries, and booking information. Contact us for your spiritual journey and wellness retreat experience.",
     }),
 
     other: {

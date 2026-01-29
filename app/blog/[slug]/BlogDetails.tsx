@@ -44,8 +44,10 @@ const BlogDetails = ({slug}: any) => {
                 </div>
                 <div className="blog-meta flex items-center gap-5 w-full p-2">
                     <p className='para-sm flex items-center gap-2'>Author :
-                        <img src={assetUrl + blogData?.author?.profileUrl} alt="blog author" width={50} height={50} className='w-7 h-7 rounded-full border  ' />
+                        <img src={"/logo/favicon2.jpg"} alt="blog author" width={50} height={50} className='w-4 h-4  ' />
                         {blogData?.author?.name}
+                        {/* <img src={assetUrl + blogData?.author?.profileUrl} alt="blog author" width={50} height={50} className='w-7 h-7 rounded-full border  ' />
+                        {blogData?.author?.name} */}
                     </p>
                     <p className='para-sm'>{formatDate(blogData?.createdAt)}</p>
                     {/* <MdShare size={20} fill='gray' className='cursor-pointer ml-auto' /> */}

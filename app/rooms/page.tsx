@@ -41,7 +41,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 
       images: [
         {
-          url:pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/2.jpg",
+          url:pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
           width: 1200,
           height: 630,
         },
@@ -53,7 +53,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
       site: "@Annekaa_Heights",
       title:pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
       description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
-      images:[ pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/2.jpg"],
+      images:[ pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg"],
     },
 
     keywords: pageData?.keywords || [

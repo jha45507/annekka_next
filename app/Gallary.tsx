@@ -12,18 +12,18 @@ const Gallary = () => {
     const [index, setIndex] = useState(0);
 
     const images = [
-        { url: "images/gallary/reception.jpg", alt: "Gallery Image 1",title: "Reception", },
-        { url: "images/gallary/lobby.jpg", alt: "Gallery Image 2",title: "Lobbies" },
-        { url: "images/balcony.webp", alt: "Gallery Image 3",title: "Balcony & lounge areas",  },
-        { url: "images/gallary/restaurant.png", title: "Restaurants hall", },
-        { url: "images/gallary/virindaRasoi.jpg",title: "Vrinda Rasoi", },
-        { url: "images/gallary/yoga.jpg", title: "Kailash Yoga hall", },
-        { url: "images/gallary/meditation.jpg",title: "Shankar Meditation Hall",  },
-        { url: "images/gallary/auditorium.jpg", title: "Swami Vivekanand Auditorium",},
-        { url: "images/gallary/spiritualhall.jpg",  title: "Saraswati Spiritual Hall",},
-        { url: "images/gallary/welcome-place.jpg",  title: "VIP Guest Welcoming place",  },
-        { url: "images/gallary/retireingroom.jpg",  title: "Shanti Retiring Rooms",  },
-        { url: "images/gallary/parking.jpg", title: "Parking Space", },
+        { url: "images/gallary/annekaa-heights-reception.jpg", alt: "Reception desk at Annekaa Heights",title: "Reception", },
+        { url: "images/gallary/annekaa-heights-lobbies.jpg", alt: "lobbies at Annekaa Heights guest house",title: "Lobbies" },
+        { url: "images/rooms-balcony-annekaa-heights.webp", alt: "View from room balcony",title: "Balcony & lounge areas",  },
+        { url: "images/gallary/annekaa-heights-resturant.png", alt: "Dine in your satvik cuisine at Annekaa Heights", title: "Restaurants hall", },
+        { url: "images/gallary/kitchen-annekaa-heights.jpg", alt: "Kitchen that prepares not just food", title: "Vrinda Rasoi", },
+        { url: "images/gallary/yoga-hall-annekaa-heights.jpg", alt: "Room that helps your rest, reflect and relax", title: "Kailash Yoga hall", },
+        { url: "images/gallary/meditate-in-vrindavan.jpg", alt: "Meditate in Vrindavan's, Annekaa Height Guest House", title: "Shankar Meditation Hall",  },
+        { url: "images/gallary/swami-vivekanand-auditorium-vrindavan.jpg", alt: "Watch Maa Vaishno Devi movie at Annekaa Heights", title: "Swami Vivekanand Auditorium",},
+        { url: "images/gallary/hall-for-your-spiritual-events.jpg", alt: "Host your Jagran and Kirtan adjacent to Chaar Dham temple", title: "Saraswati Spiritual Hall",},
+        { url: "images/gallary/welcome-room-annekaa-heights.jpg", alt: "Welcome Space for VIP's ",  title: "VIP Guest Welcoming place",  },
+        { url: "images/gallary/shanti-retiring-rooms-annekaa-heights.jpg", alt: "Retiring rooms for Guests at Annekaa Heights, Vrindavan",  title: "Shanti Retiring Rooms",  },
+        { url: "images/gallary/annekaa-heights-parking-facility.jpg", alt: "Secure parking facility for your hassle free stay at Annekaa Heights", title: "Parking Space", },
         
     ];
 

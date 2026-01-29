@@ -29,14 +29,40 @@ export default function page() {
     "Yoga helps to get better body posture for well-being",
   ]
 
+  const imgPath = [
+    "/images/yoga/enhanced-self-awareness.webp",
+    "/images/yoga/improved-sleep.webp",
+    "/images/yoga/increased-focus-and-concentration.webp",
+    "/images/yoga/reduced-stress-and-anxiety.webp",
+    "/images/yoga/boosted-mood.webp",
+    "/images/yoga/improved-emotional-regulation.webp",
+    "/images/yoga/improved-physical-health.webp",
+    "/images/yoga/better-relationships.webp",
+    "/images/yoga/increased-gray-matter.webp",
+    "/images/yoga/better-posture.webp",
+  ];
+
+  const imgAlts = [
+    "Enhance your self awarness with the help of Yoga",
+    "How yoga helps you to improve your sleep",
+    "Do yoga at Annekaa Heights to focus and learn concentration ",
+    "Learn how yoga helps you to reduce stress and anxiety",
+    "Boost and uplift your mood with Yoga at Annekaa Heights",
+    "Yoga teaches you to respond to challenging emotional situations",
+    "Learn how you can lower your blood pressure with Yoga",
+    "By being present, how yoga helps to better relationships",
+    "Increase gray matter with Yoga ",
+    "How yoga helps you with good body posture",
+  ];
+
   return (
     <div>
-      <BannerPrimary url={"/images/yoga/1.webp"} phoneUrl={"/images/yoga/mHero.jpg"} />
+      <BannerPrimary url={"/images/yoga/Kailash-Yoga-Hall.webp"} alt="Balance your mind, body and spirit through yoga" phoneUrl={"/images/yoga/mHero.jpg"} />
       <div className='wrapper'>
         <div className=' mt-20 '>
           <h1 className='heading '>Kailash Yoga Hall</h1>
           <div className='flex flex-col lg:flex-row gap-5 mt-10 justify-center items-center'>
-            <img src="/images/yoga/card-new.jpg" alt="" className='max-w-[30rem]' />
+            <img src="/images/yoga/Kailash-Yoga-Hall.webp" alt="Hall build speically for guest to enjoy free yoga sessions" className='max-w-[30rem]' />
             <div>
               <p className='para text-justify'>
                 The Yoga Hall inside Annekaa Heights is not just a place for yoga but a heaven for seekers of holistic well-being. Providing a well-equipped and serene place for practising yoga, this place is surrounded by the spiritual ambiance of Chaar Dhaam; and this spacious hall invites guests to connect visitors with their mind, body, and soul through traditional yoga sessions, pranayama, and wellness workshops. Whether a person is a new joinee or an advanced practitioner, the Yoga Hall at the Annekaa Heights provides the ideal surroundings to restore balance, rejuvenate, and embrace a better and healthier lifestyle amidst the spiritual vibrations of Vrindavan.
@@ -51,7 +77,7 @@ export default function page() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-10">
             {facilities.map((text, i) => (
               <div key={i} className="shadow p-3 rounded-md">
-                <img src={`/images/yoga/${i + 2}.webp`} alt={heading[i]} className="w-full h-32 object-cover rounded" />
+                <img src={imgPath[i]} alt={imgAlts[i]} className="w-full h-32 object-cover rounded" />
                 <h3 className="font-semibold text-center mt-2 text-lg">{heading[i]}</h3>
                 <p className="para-sm text-center mt-1">{text}</p>
               </div>

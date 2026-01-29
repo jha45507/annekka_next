@@ -6,7 +6,7 @@ const FacilityCard = ({facility}: any) => {
     return (
         <Link href={facility.slug} className='border-t-2 border-b-2 px-5 py-8 shadow-md flex flex-col md:flex-row gap-5'>
 
-            <img src={`/images/facilities/${facility.imgUrl}`} alt="" className='md:max-w-[18rem]' />
+            <img src={`/images/facilities/${facility.imgUrl}`} alt={facility.alt} className='md:max-w-[18rem]' />
 
                 <div className='flex flex-col gap-2'>
                     <h2 className='heading-sm'>{facility.title}</h2>

@@ -10,7 +10,7 @@ export default function OpenGraph({title, description,url, image, }: {title: str
  
        images: [
          {
-           url: image || "https://www.annekaaheights.com/images/herobanner/2.jpg",
+           url: image || "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
            width: 1200,
            height: 630,
          }
