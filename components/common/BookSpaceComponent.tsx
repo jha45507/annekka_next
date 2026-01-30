@@ -33,7 +33,7 @@ export default function BookSpaceComponent() {
 
     return (
         <>
-            <BannerPrimary url={'/images/hall/vrindavan-banquet-halls.jpg'} phoneUrl={'/images/hall/vrindavan-banquet-halls.jpg'} />
+            <BannerPrimary url={'/images/hall/vrindavan-banquet-halls.jpg'} alt={"Wedding and Reception banquet halls in Vrindavan"} phoneUrl={'/images/hall/vrindavan-banquet-halls.jpg'} />
             <div className='section'>
                 <div className="wrapper">
                     <h2 className='heading'>Book Space</h2>
