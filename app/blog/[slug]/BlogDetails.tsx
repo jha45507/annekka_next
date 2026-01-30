@@ -39,7 +39,7 @@ const BlogDetails = ({slug}: any) => {
                         className='w-full h-full  mx-auto mt-5'
                         width={700}         //no use
                         height={500}        //no use
-                        alt={blogData?.slug}
+                        alt={blogData?.imageAltTag ?? blogData?.title}
                     />
                 </div>
                 <div className="blog-meta flex items-center gap-5 w-full p-2">

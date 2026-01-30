@@ -50,7 +50,7 @@ export default function HeroSlider() {
                 >
                     {images.map((image, index) => (
                         <SwiperSlide key={index}>
-                            <Link href={image === "/images/hall/space_banner.jpg" ? "/space-booking" : "/rooms"}>
+                            <Link href={image === "/images/hall/space_banner1.jpg" ? "/space-booking" : "/rooms"}>
                             {/* <Link to={image === "/images/hall/space_banner.jpg" ? "/space" : "/rooms"}> */}
                                 <img className="w-full h-auto object-cover" src={image} alt={altTexts[index+1]} />
                             </Link>

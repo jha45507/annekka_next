@@ -27,6 +27,7 @@ export default function RoomCard({ room, bookingDetails }: any) {
 
 
     const roomImages = useMemo(() => room?.images?.slice(0, 5) || [], [room?.images]);
+    const roomImagesAlts = useMemo(() => room?.imageAltTags?.slice(0, 5) || [], [room?.imageAltTags]);
     const roomFeatures = useMemo(() => room?.features?.slice(0, 5) || [], [room?.features]);
     const roomPrice = room?.totalRoomPriceWithoutTax || room?.price;
     const taxRate:any = room && room?.taxRate === undefined ?  undefined :room?.taxRate * 100;
@@ -52,7 +53,7 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             roomImages?.map((imgUrl: any, i: any) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} className='h-full w-full' />
+                                        <img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
                                     </SwiperSlide>
                                 )
                             })

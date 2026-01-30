@@ -33,7 +33,7 @@ export default function BookSpaceComponent() {
 
     return (
         <>
-            <BannerPrimary url={'/images/hall/space_banner.jpg'} phoneUrl={'/images/hall/space_banner1.jpg'} />
+            <BannerPrimary url={'/images/hall/vrindavan-banquet-halls.jpg'} phoneUrl={'/images/hall/vrindavan-banquet-halls.jpg'} />
             <div className='section'>
                 <div className="wrapper">
                     <h2 className='heading'>Book Space</h2>
@@ -50,6 +50,8 @@ const SpaceCard = ({ data }: any) => {
     const domain = publicAssets;
 
     const roomImages = useMemo(() => data?.images?.slice(0, 5) || [], [data?.images]);
+    const roomImagesAlts = useMemo(() => data?.imageAltTags?.slice(0, 5) || [], [data?.imageAltTags]);
+
     const roomFeatures = useMemo(() => data?.features?.slice(0, 5) || [], [data?.features]);
 
         const setBookingDetails = useSpaceBookingStore(
@@ -57,7 +59,7 @@ const SpaceCard = ({ data }: any) => {
         );
 
     return (
-        <Link href={`/space/${data?.slug}`}>
+        <>
             <Card className="overflow-hidden group mb-10 p-5 flex-col md:flex-row md:justify-start justify-between">
                 <div className='flex md:flex-row gap-3 border w-full md:max-w-[25rem] h-[200px] sm:h-[300px] md:h-[200px]'>
                     <Swiper style={{ '--swiper-navigation-color': '#fff', '--swiper-pagination-color': '#fff' } as any}
@@ -74,7 +76,7 @@ const SpaceCard = ({ data }: any) => {
                             roomImages?.map((imgUrl: any, i:number) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} className='h-full w-full' />
+                                        <img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
                                     </SwiperSlide>
                                 )
                             })
@@ -102,42 +104,44 @@ const SpaceCard = ({ data }: any) => {
                         }
                     </Swiper>
                 </div>
-                <div className='flex justify-between flex-col md:flex-row'>
-                    <CardBody className='flex flex-col gap-3'>
-                        <h2 className='heading-sm'>{data.name}</h2>
-                        <ul className='flex gap-3 flex-wrap text-sm'>
-                            {
-                                data?.functions?.slice(0, 5)?.map((functionName: any, i:number) => {
-                                    return (<li key={i} className='text-sm px-2 '>{functionName}</li>)
-                                })
-                            }
-                            <li className='text-sm text-primary '>+{data?.functions?.length} more</li>
-                        </ul>
-                        <div>
-                            <div className='flex flex-col gap-2'>
-                                <p className='flex items-center gap-2 font-bold text-green-800 text-xs '>
-                                    <FaCheck /> {data?.minCapacity} - {data?.maxCapacity} Guests
-                                </p>
-                                <p className='flex items-center gap-2 font-bold text-green-800 text-xs '>
-                                    <FaCheck /> {data?.hallSize} Sq.ft.
-                                </p>
+                <Link  href={`/space/${data?.slug}`} >
+                    <div className='flex justify-between flex-col md:flex-row'>
+                        <CardBody className='flex flex-col gap-3'>
+                            <h2 className='heading-sm'>{data.name}</h2>
+                            <ul className='flex gap-3 flex-wrap text-sm'>
+                                {
+                                    data?.functions?.slice(0, 5)?.map((functionName: any, i:number) => {
+                                        return (<li key={i} className='text-sm px-2 '>{functionName}</li>)
+                                    })
+                                }
+                                <li className='text-sm text-primary '>+{data?.functions?.length} more</li>
+                            </ul>
+                            <div>
+                                <div className='flex flex-col gap-2'>
+                                    <p className='flex items-center gap-2 font-bold text-green-800 text-xs '>
+                                        <FaCheck /> {data?.minCapacity} - {data?.maxCapacity} Guests
+                                    </p>
+                                    <p className='flex items-center gap-2 font-bold text-green-800 text-xs '>
+                                        <FaCheck /> {data?.hallSize} Sq.ft.
+                                    </p>
+                                </div>
                             </div>
-                        </div>
-                    </CardBody>
-                    <CardBody className='flex flex-row items-center justify-between gap-3 md:justify-center md:flex-col md:w-2/4'>
-                        <h2 className='heading-md text-primary! text-center'> ₹{formatNumber(data?.halfDayPrice ? data?.halfDayPrice : data?.fullDayPrice)}</h2>
-                        
-                        <div className='flex items-center justify-center space-x-1'>
-                            {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)} }> */}
-                                <Button className='bg-primary' onClick={() => setBookingDetails(data)}>View Deatils</Button>
-                            {/* </Link> */}
-                            {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)}}> */}
-                                <Button className='bg-primary' onClick={() => setBookingDetails(data)}>Book</Button>
-                            {/* </Link> */}
-                        </div>
-                    </CardBody>
-                </div>
+                        </CardBody>
+                        <CardBody className='flex flex-row items-center justify-between gap-3 md:justify-center md:flex-col md:w-2/4'>
+                            <h2 className='heading-md text-primary! text-center'> ₹{formatNumber(data?.halfDayPrice ? data?.halfDayPrice : data?.fullDayPrice)}</h2>
+                            
+                            <div className='flex items-center justify-center space-x-1'>
+                                {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)} }> */}
+                                    <Button className='bg-primary' onClick={() => setBookingDetails(data)}>View Deatils</Button>
+                                {/* </Link> */}
+                                {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)}}> */}
+                                    <Button className='bg-primary' onClick={() => setBookingDetails(data)}>Book</Button>
+                                {/* </Link> */}
+                            </div>
+                        </CardBody>
+                    </div>
+                </Link>
             </Card>
-        </Link>
+        </>
     )
 }

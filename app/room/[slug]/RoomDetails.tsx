@@ -84,7 +84,7 @@ const RoomDetails = ({slug}: any) => {
                             <span className='text-primary cursor-pointer' onClick={e => setShowMoreContent(!showMoreContent)}>read {showMoreContent ? "less" : "more"}</span>
                         </div>
 
-                        <div className='mt-10'>-----------
+                        <div className='mt-10'>
                             <h2 className='heading-sm'>Amenities </h2>
                             <div className='flex items-center flex-wrap gap-5 mt-5'>
                                 {roomData?.features?.map((item: any, i: number) => (

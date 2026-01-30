@@ -12,6 +12,9 @@
   .border, .border-4{
     border-color: var(--color-gray-200); 
   }
+  .border-t-2, .border-b-2{
+    border-color: var(--color-gray-200) !important; 
+  }
   .animate-blink-bg {
     animation: blink-bg 0.4s ease-in-out;
   }

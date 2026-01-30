@@ -218,6 +218,9 @@ const Navbar = () => {
                             <li className='link'>
                                 <Link href="/rooms" onClick={toggleDrawer}>Room Booking</Link>
                             </li>
+                             <li className='link'>
+                                <Link href="/space-booking" onClick={toggleDrawer}>Space Booking</Link>
+                            </li>
                             <li className='link'>
                                 <Link href="/space/maa-saraswati-spiritual-hall" onClick={toggleDrawer}>Maa Saraswati Spiritual Hall</Link>
                             </li>
