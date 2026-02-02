@@ -15,7 +15,7 @@ const Footer = () => {
                 <div className="parent-footer-section footer-content grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
                     <div>
                         {/* <h3 className='heading-secoundary !text-white flex gap-2 items-center'> */}
-                                <img src="/logo/AHlogoTrans.png" alt="" className='w-[90%] mx-auto sm:mx-0' />
+                                <img src="/logo/AHlogoTrans.png" alt="Annekaa Heights Guest House" className='w-[90%] mx-auto sm:mx-0' />
                                 {/* <img src="/logo/AHlogo.png" alt="" className='w-[90%]' /> */}
 
                             {/* </h3> */}
