@@ -132,7 +132,7 @@ const SpaceCard = ({ data }: any) => {
                             
                             <div className='flex items-center justify-center space-x-1'>
                                 {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)} }> */}
-                                    <Button className='bg-primary' onClick={() => setBookingDetails(data)}>View Deatils</Button>
+                                    <Button className='min-w-32.5 bg-primary' onClick={() => setBookingDetails(data)}>View Details</Button>
                                 {/* </Link> */}
                                 {/* <Link href={{pathname: `/space/${data?.slug}`, query: JSON.stringify(data)}}> */}
                                     <Button className='bg-primary' onClick={() => setBookingDetails(data)}>Book</Button>
