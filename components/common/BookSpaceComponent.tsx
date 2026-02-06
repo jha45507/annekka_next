@@ -21,7 +21,7 @@ import { formatNumber } from '@/utils/formatNumber'
 import { useSpaceBookingStore } from '@/context/spaceBookingStore'
 
 export default function BookSpaceComponent() {
-    const url = `/space?site=annekaa`
+    const url = `/space?site=annekaa&limit=30`
     const { data, isLoading, isError } = useApi(url)
     const [spaceData, SetSpaceData] = useState([])
 
