@@ -11,6 +11,7 @@ import HeroBanner from "./HeroBanner";
 import SpaceHighlights from "./SpaceHighlights";
 import SpaceContent from "./SpaceContent";
 import { useRouter } from "next/navigation";
+import SpacePurpose from "./SpacePurpose";
 
 
 const SpacePage = ({slug}:any) => {
@@ -45,7 +46,7 @@ const SpacePage = ({slug}:any) => {
             <SpaceHighlights {...pageData} />
 
             {/* <SpaceSpecilities /> */}
-            <SpaceHighlights hallName={pageData?.name} functions={pageData?.functions} />
+            <SpacePurpose hallName={pageData?.name} functions={pageData?.functions} />
             {/* <GallaryGrid images={pageData?.images} /> */}
             <PageGallary images={pageData?.images || []} name={pageData?.name} />
 
