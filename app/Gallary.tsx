@@ -16,7 +16,7 @@ const Gallary = () => {
         { url: "/images/gallary/annekaa-heights-lobbies.jpg", alt: "lobbies at Annekaa Heights guest house",title: "Lobbies" },
         { url: "/images/rooms-balcony-annekaa-heights.webp", alt: "View from room balcony",title: "Balcony & lounge areas",  },
         { url: "/images/gallary/annekaa-heights-resturant.png", alt: "Dine in your satvik cuisine at Annekaa Heights", title: "Restaurants hall", },
-        { url: "/images/gallary/kitchen-annekaa-heights.jpg", alt: "Kitchen that prepares not just food", title: "Vrinda Rasoi", },
+        { url: "/images/gallary/Vrinda-Rasoi.jpg", alt: "Kitchen that prepares not just food", title: "Vrinda Rasoi", },
         { url: "/images/gallary/yoga-hall-annekaa-heights.jpg", alt: "Room that helps your rest, reflect and relax", title: "Kailash Yoga hall", },
         { url: "/images/gallary/meditate-in-vrindavan.jpg", alt: "Meditate in Vrindavan's, Annekaa Height Guest House", title: "Shankar Meditation Hall",  },
         { url: "/images/gallary/swami-vivekanand-auditorium-vrindavan.jpg", alt: "Watch Maa Vaishno Devi movie at Annekaa Heights", title: "Swami Vivekanand Auditorium",},
