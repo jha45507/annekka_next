@@ -62,7 +62,7 @@ export default function page() {
 
                     <div className='flex flex-col items-center justify-center mt-5 gap-2'>
                         <Chip color='red' size='lg' value={"FREE AND OPEN TO ALL"}> </Chip>
-                        <p className='para-sm !font-medium text-center'>Entry Timings: : 02:00 pm - 04:30 pm | Time to See: 2.5 Hrs</p>
+                        <p className='para-sm !font-medium text-center'>Entry Timings: : 02:30 pm - 04:00 pm | Time to See: 1.5 Hrs</p>
 
                         <p className='para-sm  mt-5 text-justify'>
                             <strong>Note:</strong> Shoes/Luggage is not allowed in Auditorium Hall. Please deposit them in the locker/Cloak Room with Paid
@@ -103,7 +103,7 @@ export default function page() {
 
                         </p>
                         <p className='para-sm text-justify'>
-                            The movie will be shown at Swami Vivekananda Auditorium in Annekaa Heights, Vrindavan, Mathura, Uttar Pradesh, India.
+                            The movie will be shown at Maa Shakti Cinema Hall in Annekaa Heights, Vrindavan, Mathura, Uttar Pradesh, India.
                         </p>
 
 
