@@ -5,6 +5,7 @@ import { ResolvingMetadata, Metadata } from 'next';
 import { headers } from 'next/headers';
 import BlogDetails from './BlogDetails';
 import { redirect } from 'next/navigation';
+import InvalidURLs from '@/utils/InvalidURLs';
 
 interface PageProps { 
     params: {
@@ -15,6 +16,11 @@ interface PageProps {
 export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
    const { slug } = await params;
 
+   if(InvalidURLs.hasOwnProperty(decodeURIComponent(slug))){
+    console.log(InvalidURLs[decodeURIComponent(slug)])
+      redirect(InvalidURLs[decodeURIComponent(slug)]);
+   }
+
    const ImgURI = "https://chaardham.s3.ap-south-1.amazonaws.com/public/";
 
   const h = await headers();
@@ -23,9 +29,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 3600 } });
     const data = await response.json();
-    if(!data.success){
-      redirect("/");
-    }
+
     const pageData = data?.data
 
   return {

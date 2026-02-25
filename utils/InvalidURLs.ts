@@ -1,0 +1,28 @@
+const InvalidURLs: any = {
+    "annekaa-heights:-the-perfect-blend-of-comfort-and-style":"/",
+"a-luxury-stay-at-annekaa-heights":"/",
+"yoga-and-meditation:at-annekaa-heights":"/",
+"best-spiritual-retreats--workshops-in-vrindavan":"/",
+"sattvic-delights-at-vrinda-rasoi-in-annekaa-heights:-a-haven-of-wholesome-flavors":"/",
+"host-your-event-at-annekaa-heights":"/",
+"why-you-should-book-the-suite-room-at-annekaa-heights,-vrindavan":"/",
+"annekaa-heights:-a-home-for-pilgrims--travelers":"/",
+"celebrate-big-moments-at-annekaa-heights,-vrindavan":"/",
+"savour,-the-satvik-food-at-vrinda-rasoi-at-annekaa-heights":"/",
+"book-annekaa-heights-dormitory":"/",
+"indra-multipurpose-hall-at-annekaa-heights,-vrindavan":"/",
+"travelling-with-family-to-vrindavan-heres-why-annekaa-heights-is-perfect":"/",
+"from-check-in-to-chaar-dham-darshan-%E2%80%93-your-comfortable-spiritual-journey-starts-here":"/",
+"top-things-to-do-in-vrindavan-%E2%80%93-all-within-reach-from-annekaa-heights":"/",
+"a-clean-and-calm-devotee%E2%80%99s-vacation-in-vrindavan":"/",
+"host-a-soulful-wedding-celebration-at-annekaa-heights,-vrindavan":"/",
+"host-your-next-yoga-retreat-at-annekaa-heights,-vrindavan":"/",
+"from-deluxe-to-dormitory:-rooms-at-annekaa-heights":"/",
+"peaceful-nights-and-spiritual-mornings-at-annekaa-heights,-vrindavan":"/",
+"the-power-of-peaceful-routine-at-annekaa-heights,-vrindavan":"/",
+"many-reasons-why-devotees-prefer-to-stay-at-annekaa-heights,-vrindavan":"/",
+"why-vrindavan%E2%80%99s-annekaa-heights-is-a-trending-wedding-destination":"/",
+"how-to-balance-devotion-and-relaxation-at-annekaa-heights,-vrindavan":"/",
+}
+
+export default InvalidURLs;
