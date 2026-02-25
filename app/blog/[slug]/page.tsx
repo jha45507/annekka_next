@@ -14,7 +14,7 @@ interface PageProps {
 }
 
 export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
-   const { slug } = await params;
+   let { slug } = await params;
 
    if(InvalidURLs.hasOwnProperty(decodeURIComponent(slug))){
     console.log(InvalidURLs[decodeURIComponent(slug)])
