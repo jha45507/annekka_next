@@ -31,7 +31,7 @@
     "tailwind-merge": "^3.4.0",
     "yet-another-react-lightbox": "^3.28.0",
     "zustand": "^5.0.10",
-    "typescript": "^5"
+    "ts-node": "^10.9.1"
 
   },
   "devDependencies": {
