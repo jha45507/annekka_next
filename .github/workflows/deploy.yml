@@ -51,7 +51,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            rm -rf /var/www/annekaa-web/.next/*
+            rm -rf /var/www/annekaa-frontend/.next/*
 
       - name: Copy files via SSH
         uses: appleboy/scp-action@v1
@@ -60,7 +60,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/"
-          target: "/var/www/annekaa-web/.next"
+          target: "/var/www/annekaa-frontend/.next"
 
   deploy-master:
     if: github.ref == 'refs/heads/master'
@@ -96,7 +96,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            rm -rf /var/www/annekaa-web/.next/*
+            rm -rf /var/www/annekaa-frontend/.next/*
 
       - name: Build project
         run: npm run build
@@ -109,4 +109,4 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/"
-          target: "/var/www/annekaa-web/.next"
+          target: "/var/www/annekaa-frontend/.next"
