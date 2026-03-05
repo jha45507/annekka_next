@@ -119,7 +119,6 @@ jobs:
 
       - name: List build output
         run: |
-          ls -la .next
           ls -la .next/standalone
 
       - name: Remove old build on server
@@ -139,4 +138,4 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: ".next/standalone/*"
-          target: "/var/www/annekaa-frontend/"
+          target: "/var/www/annekaa-frontend"
