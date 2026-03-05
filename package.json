@@ -2,13 +2,14 @@
   "name": "annekaa-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=1500 ts-node scripts/getStaticRoutes.ts && next build",
+    "build": "ts-node scripts/getStaticRoutes.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "staticSitemap": "ts-node scripts/getStaticRoutes.ts",
-    "bs": "cross-env NODE_OPTIONS=--max-old-space-size=2048 ts-node scripts/getStaticRoutes.ts && next build && next start"
+    "bs": "ts-node scripts/getStaticRoutes.ts && next build && next start"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",

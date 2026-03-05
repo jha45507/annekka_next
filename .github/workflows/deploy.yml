@@ -10,14 +10,14 @@ on:
         deploy_target:
             description: "Select environment"
             required: true
-            default: "staging"
+            default: "development"
             type: choice
             options:
-              - staging
-              - production
+              - development
+              - master
 
 jobs:
-  deploy-staging:
+  deploy-development:
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     environment: development
@@ -37,6 +37,21 @@ jobs:
 
       - name: Build project
         run: npm run build
+      
+      - name: Prepare standalone package
+        run: |
+          # Copy static files and public folder into standalone
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+
+      - name: Remove old build on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            rm -rf /var/www/annekaa-web/.next/*
 
       - name: Copy files via SSH
         uses: appleboy/scp-action@v1
@@ -45,10 +60,9 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/"
-          target: "/var/www/annekaa-web"
+          target: "/var/www/annekaa-web/.next"
 
-
-  deploy-production:
+  deploy-master:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     environment: master
@@ -68,7 +82,26 @@ jobs:
 
       - name: Build project
         run: npm run build
+      
+      - name: Prepare standalone package
+        run: |
+          # Copy static files and public folder into standalone
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
 
+      - name: Remove old build on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            rm -rf /var/www/annekaa-web/.next/*
+
+      - name: Build project
+        run: npm run build
+
+      
       - name: Copy files via SSH
         uses: appleboy/scp-action@v1
         with:
@@ -76,4 +109,4 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/"
-          target: "/var/www/annekaa-web"
+          target: "/var/www/annekaa-web/.next"
