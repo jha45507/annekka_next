@@ -64,7 +64,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            rm -rf /var/www/annekaa-frontend/*
+            rm -rf /var/www/annekaa-frontend/.next/*
 
       - name: Copy files via SSH
         uses: appleboy/scp-action@v1
@@ -73,8 +73,13 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: ".next/standalone/*"
-          target: "/var/www/annekaa-frontend/"
+          target: "/var/www/annekaa-frontend/.next"
+          strip_components: 2
 
+
+
+
+          
   deploy-master:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
@@ -140,3 +145,25 @@ jobs:
           source: ".next/standalone/*"
           target: "/var/www/annekaa-frontend/.next"
           strip_components: 2
+
+
+      - name: Restart PM2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /var/www/annekaa-frontend/
+
+            # Load NVM and use Node 22
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+            nvm use 22
+
+            command -v node
+            command -v pm2
+
+            pm2 reload ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
+            pm2 save
+            echo "✅ Standalone Next.js deployed!"
