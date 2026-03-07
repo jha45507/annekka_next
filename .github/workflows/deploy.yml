@@ -1,4 +1,4 @@
-name: Deploy Annekaa Frontend
+name: Deploy Annekaa Frontend UAT SERVER
 
 on:
   push:
@@ -83,7 +83,7 @@ jobs:
 
             pm2 reload ecosystem.config.cjs --env production || pm2 start ecosystem.config.cjs --env production
             pm2 save
-            echo "✅ Standalone Next.js deployed!"
+            echo "Standalone Next.js deployed!"
 
 
   deploy-master:
