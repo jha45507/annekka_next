@@ -1,5 +1,4 @@
-name: Deploy Annekaa Frontend UAT SERVER
-
+name: Deploy Annekaa
 on:
   push:
     branches:
