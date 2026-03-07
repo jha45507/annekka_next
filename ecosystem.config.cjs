@@ -1,9 +1,9 @@
 module.exports = {
     apps: [
         {
-            name: "annekaa-frontend-4000",
+            name: "annekaa-frontend-8005",
             script: "node .next/server.js",
-            port: 4000
+            port: 8005
         }
     ]
 }
