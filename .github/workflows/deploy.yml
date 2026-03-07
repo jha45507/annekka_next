@@ -1,4 +1,4 @@
-name: Deploy Annekaa
+name: Deploy Annekaa Frontend
 on:
   push:
     branches:
