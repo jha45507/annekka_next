@@ -1,5 +1,4 @@
 name: Deploy Annekaa Frontend
-
 on:
   push:
     branches:
@@ -34,7 +33,7 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-      
+            
       - name: Build project
         run: npm run build
       
@@ -62,6 +61,28 @@ jobs:
           source: ".next/standalone/*"
           target: "/var/www/annekaa-frontend/.next"
           strip_components: 2
+
+      - name: Restart PM2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+           set -e
+            cd /var/www/annekaa-frontend/
+
+            # Load NVM and use Node 22
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+            nvm use 22
+
+            command -v node
+            command -v pm2
+
+            pm2 reload ecosystem.config.cjs --env production || pm2 start ecosystem.config.cjs --env production
+            pm2 save
+            echo "Standalone Next.js deployed!"
 
 
   deploy-master:
@@ -121,6 +142,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            set -e
             cd /var/www/annekaa-frontend/
 
             # Load NVM and use Node 22
