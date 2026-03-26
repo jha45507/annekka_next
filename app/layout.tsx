@@ -6,6 +6,7 @@ import ReduxProvider from "@/context/provider";
 import Footer from "@/components/common/Footer";
 import IsLive from "@/utils/IsLive";
 import UserSessions from "@/auth/UserSessions";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -99,9 +100,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const GA_MEASUREMENT_ID = 'G-PLCVL22DRV';
   return (
     <html lang="en">
       <head>
+        <meta name="google-site-verification" content="bFGAxsDiv8w8iMLWt-FZbZdeEk1Rb4wbLr9XXiFLVoA" />
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLCVL22DRV"></script>
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || []; 
+            function gtag(){dataLayer.push(arguments);} 
+            gtag('js', new Date()); 
+            
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `
+          }
+        </Script>
+    
         {
           <script
             type="application/ld+json"
@@ -112,10 +130,10 @@ export default function RootLayout({
         }
       </head>
       <body
-        className={ `${poppins.variable} antialiased`}
-      >  
+        className={`${poppins.variable} antialiased`}
+      >
         <ReduxProvider>
-          <UserSessions/>
+          <UserSessions />
           <Navbar />
           {children}
           <Footer />

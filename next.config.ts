@@ -10,7 +10,18 @@ const nextConfig: NextConfig = {
         search: '',
       },
     ],
-    remotePatterns: [new URL( "https://chaardham.s3.ap-south-1.amazonaws.com/**")],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'chaardham.s3.ap-south-1.amazonaws.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'chaardham-testing.s3.ap-south-1.amazonaws.com',
+        pathname: '/**',
+      }
+    ],
   },
 };
 
