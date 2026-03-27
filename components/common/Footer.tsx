@@ -86,7 +86,7 @@ const Footer = () => {
 
                 </div>
                 <div className='mt-10 flex flex-col-reverse md:flex-row justify-center  items-center gap-10'>
-                    <p className='!text-white'>©2025 Dhanya Hospitality Pvt. Ltd. | All Rights Reserved.</p>
+                    <p className='!text-white'>©2026 Dhanya Hospitality Pvt. Ltd. | All Rights Reserved.</p>
                     <ul className='flex gap-2'>
                         <li className='hover:text-secondary'>
                             <Link href="/privacy-policy-annekaa">Privacy Policy</Link> |
