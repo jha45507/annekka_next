@@ -36,7 +36,7 @@ const AccordionHeader: React.FC<AccordionHeaderProps> = ({
   );
 
   const headerClasses = twMerge(
-    'flex justify-between items-center w-full py-4 border-b border-b-blue-gray-100 text-blue-gray-700 antialiased font-sans text-xl text-left font-semibold leading-snug select-none hover:text-blue-gray-900 transition-colors',
+    'flex justify-between items-center w-full py-4 border-b border-b-blue-gray-100 text-blue-gray-700 antialiased font-sans text-xl text-left font-semibold leading-snug  hover:text-blue-gray-900 transition-colors',
     open && 'text-blue-gray-900',
     disabled && 'cursor-not-allowed',
     className
