@@ -1,82 +1,86 @@
 [
   {
     "slug": "/",
-    "updatedAt": "2026-03-02T09:22:45.399Z"
+    "updatedAt": "2026-01-30T09:53:34.589Z"
   },
   {
     "slug": "/blog",
-    "updatedAt": "2026-03-02T09:22:45.395Z"
+    "updatedAt": "2026-01-30T09:53:34.582Z"
   },
   {
     "slug": "/contact-us",
-    "updatedAt": "2026-03-02T09:22:45.396Z"
+    "updatedAt": "2026-01-30T09:53:34.584Z"
   },
   {
     "slug": "/facilities",
-    "updatedAt": "2026-03-02T09:22:45.397Z"
+    "updatedAt": "2026-01-30T09:53:34.585Z"
   },
   {
     "slug": "/meditation-hall",
-    "updatedAt": "2026-03-02T09:22:45.399Z"
+    "updatedAt": "2026-02-06T06:05:56.346Z"
   },
   {
     "slug": "/profile",
-    "updatedAt": "2026-03-02T09:22:45.401Z"
+    "updatedAt": "2026-01-30T09:53:34.592Z"
   },
   {
     "slug": "/receipt",
-    "updatedAt": "2026-03-02T09:22:45.403Z"
+    "updatedAt": "2026-01-30T09:53:34.594Z"
   },
   {
     "slug": "/restaurant",
-    "updatedAt": "2026-03-02T09:22:45.405Z"
+    "updatedAt": "2026-01-30T09:53:34.597Z"
   },
   {
     "slug": "/rooms",
-    "updatedAt": "2026-03-02T09:22:45.408Z"
+    "updatedAt": "2026-01-30T09:53:34.602Z"
   },
   {
     "slug": "/sitemap.html",
-    "updatedAt": "2026-03-02T09:22:45.408Z"
+    "updatedAt": "2026-01-30T09:53:34.602Z"
   },
   {
     "slug": "/space-booking",
-    "updatedAt": "2026-03-02T09:22:45.409Z"
+    "updatedAt": "2026-01-30T09:53:34.604Z"
   },
   {
     "slug": "/spiritual-show",
-    "updatedAt": "2026-03-02T09:22:45.412Z"
+    "updatedAt": "2026-02-23T06:51:19.097Z"
+  },
+  {
+    "slug": "/spiritual-show-ticket",
+    "updatedAt": "2026-04-01T09:47:27.443Z"
   },
   {
     "slug": "/transactions",
-    "updatedAt": "2026-03-02T09:22:45.414Z"
+    "updatedAt": "2026-01-30T09:53:34.613Z"
   },
   {
     "slug": "/yoga-hall",
-    "updatedAt": "2026-03-02T09:22:45.414Z"
+    "updatedAt": "2026-02-06T06:05:56.361Z"
   },
   {
     "slug": "/terms-conditions-annekaa",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   },
   {
     "slug": "/refund-policy-annekaa",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   },
   {
     "slug": "/privacy-policy-annekaa",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   },
   {
     "slug": "/parking-annekaa",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   },
   {
     "slug": "/annekaa-hights",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   },
   {
     "slug": "/about-us",
-    "updatedAt": "2026-03-05T06:51:01.600Z"
+    "updatedAt": "2026-04-01T10:04:45.621Z"
   }
 ]

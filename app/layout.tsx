@@ -7,6 +7,7 @@ import Footer from "@/components/common/Footer";
 import IsLive from "@/utils/IsLive";
 import UserSessions from "@/auth/UserSessions";
 import Script from "next/script";
+import { ConfirmProvider } from "@/components/Confirmbox/ContextBox";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -135,7 +136,9 @@ export default function RootLayout({
         <ReduxProvider>
           <UserSessions />
           <Navbar />
-          {children}
+          <ConfirmProvider>
+            {children}
+          </ConfirmProvider>
           <Footer />
         </ReduxProvider>
         <div className="hidden"><a href="/sitemap.html"></a></div>

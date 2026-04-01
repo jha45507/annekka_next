@@ -37,7 +37,7 @@ const Navbar = () => {
 
     return (
         <>
-            <div className='flex flex-col md:flex-col-reverse bg-white border-b border-gray-300  sticky top-0 left-0 right-0 z-40 '>
+            <div id="navbar" className='flex flex-col md:flex-col-reverse bg-white border-b border-gray-300  sticky top-0 left-0 right-0 z-40 '>
 
                 {/* Mini Chaardham nav */}
                 <div className="w-full 0 wrapper flex flex-row  gap-5 justify-between  items-center px-2 py-0" >

@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 const Footer = () => {
     return (
-        <section className='mt-10 bg-primary text-white py-10 '>
+        <section id='footer' className='mt-10 bg-primary text-white py-10 '>
 
             <div className="wrapper">
    
