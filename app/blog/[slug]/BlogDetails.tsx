@@ -28,12 +28,6 @@ const BlogDetails = ({slug}: any) => {
     return (
         <>
 
-        <script  type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogSchema( blogData, "https://chaardham.s3.ap-south-1.amazonaws.com/public/", slug)) }}
-        />
-
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQSchema(blogData?.faqs)) }} />
-        
             {/* Dynamic page meta title and description */}
             {/* <BlogHelmet blogData={blogData} slug={slug} assetUrl={assetUrl} /> */}
             <div className=' !max-w-[50rem] m-auto px-2'>
@@ -117,26 +111,4 @@ const getBlogSchema = (blogData:any, ImgURI:any, slug:any) => {
             return schema;
   }
 
-type FAQItem = {
-  question: string;
-  answer: string;
-};
 
-export const FAQSchema = (faq: FAQItem[] = []) => {
-  const faqEntities = faq
-    .filter(item => item?.question && item?.answer) // remove invalid items
-    .map(item => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    }));
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqEntities,
-  };
-};
