@@ -1,27 +1,15 @@
 'use client'
-import React from 'react'
-import { FcPrevious } from "react-icons/fc";
-import { LuPrinterCheck } from "react-icons/lu";
-import './spiritual-show-ticket.css'
+import React, { forwardRef, JSX, useImperativeHandle, useRef } from "react";
 
-export default  function Ticket(Props: Props) {
+import './spiritual-show-ticket.css'
+export default  function TicketDesign(Props: Props): JSX.Element {
 
     const {movieNameEn, movieNameHi, durationEn, durationHi, seatNumber, showDate, showTime, ticketNo, noOfPersons, ticketPrice} = Props.params
     
-    const back = () => { window.history.back() }
+
     
   return (
     <div style={{ marginTop: "1rem", color: "black" }}>
-
-      <div className='no-print top-print-div'>
-        {/* <button className='no-print' style={{ background: "blue" }} onClick={() => window.print()}>Print</button> */}
-        <button className="no-print" onClick={() => {back()}}>
-          <FcPrevious /> Back
-        </button>
-        <button className="no-print" onClick={() => {print()}} >
-          <LuPrinterCheck/> Print Me
-        </button>
-      </div>
 
       <div className="ticket-container" id="booked-ticket">
         {/* Header Section */}
@@ -136,8 +124,11 @@ export default  function Ticket(Props: Props) {
 }
 
 
-interface Props {
-  params: {
+export interface Props {
+  params: TicketProps
+}
+
+export interface TicketProps {
         movieNameEn: string,
         movieNameHi: string,
         durationEn: string;
@@ -149,4 +140,3 @@ interface Props {
         noOfPersons: string;
         ticketPrice: string;
   }
-}

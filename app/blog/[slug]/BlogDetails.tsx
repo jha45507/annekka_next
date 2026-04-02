@@ -27,6 +27,13 @@ const BlogDetails = ({slug}: any) => {
     
     return (
         <>
+
+        <script  type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogSchema( blogData, "https://chaardham.s3.ap-south-1.amazonaws.com/public/", slug)) }}
+        />
+
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQSchema(blogData?.faqs)) }} />
+        
             {/* Dynamic page meta title and description */}
             {/* <BlogHelmet blogData={blogData} slug={slug} assetUrl={assetUrl} /> */}
             <div className=' !max-w-[50rem] m-auto px-2'>
@@ -78,3 +85,58 @@ const BlogDetails = ({slug}: any) => {
 }
 
 export default BlogDetails;
+
+const getBlogSchema = (blogData:any, ImgURI:any, slug:any) => {
+    const schema =  {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": `https://www.annekaaheights.com/blog/${slug}`
+                },
+                "headline": blogData?.metaTitle || blogData?.title || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+                "description": blogData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
+                "image": blogData?.thumbnail?.length > 0 ? ImgURI + blogData?.thumbnail?.replaceAll(" ", "%20") : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
+                "author": {
+                    "@type": "Person",
+                    "name": blogData?.author?.name || "Annekaa Heights",
+                    "url": "https://www.annekaaheights.com/"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Annekaa Heights",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://www.annekaaheights.com/logo/annekaa-heights-logo.png"
+                    }
+                },
+                "datePublished": blogData?.createdAt ? new Date(blogData.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+                "dateModified": blogData?.updatedAt ? new Date(blogData.updatedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
+            }
+
+            return schema;
+  }
+
+type FAQItem = {
+  question: string;
+  answer: string;
+};
+
+export const FAQSchema = (faq: FAQItem[] = []) => {
+  const faqEntities = faq
+    .filter(item => item?.question && item?.answer) // remove invalid items
+    .map(item => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    }));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqEntities,
+  };
+};

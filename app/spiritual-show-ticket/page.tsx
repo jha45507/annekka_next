@@ -1,6 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, forwardRef } from "react";
+import TicketDesignComponent from "./TicketDesign";
+import TicketDesign from "./TicketDesign";
+
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface FormData {
@@ -252,53 +255,22 @@ function SeatSelector({
   );
 }
 
-function Ticket({ formData }: { formData: FormData }) {
+function Ticket({ formData}: { formData: FormData;  }) {
   const movie = MOVIE_LIST.find((m) => m.value === formData.movieNameEn)?.label ?? "—";
   const time = SHOW_TIMES.find((t) => t.value === formData.showTime)?.label ?? "—";
 
   return (
     <div className="flex justify-center">
-      <div className="relative w-full max-w-md bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xl">
+      <div className="relative w-full max-w-md bg-white  overflow-hidden ">
         {/* Top accent */}
-        <div className="h-1.5 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600" />
+        <div className="h-1.5 " />
 
-        <div className="p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-stone-400">Movie</p>
-              <p className="text-lg font-bold text-amber-500">{movie}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-xs uppercase tracking-widest text-stone-400">Seats</p>
-              <p className="text-sm font-bold text-stone-800">{formData.seatNumber.join(", ") || "—"}</p>
-            </div>
-          </div>
+        <div className="h-100 overflow-y-scroll ">
+          <TicketDesign params={ {} as any}  />
 
-          {/* Dashed divider */}
-          <div className="border-t border-dashed border-stone-200 relative">
-            <div className="absolute -left-6 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-stone-50" />
-            <div className="absolute -right-6 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-stone-50" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            {[
-              { label: "Name", value: formData.name || "—" },
-              { label: "City", value: formData.place || "—" },
-              { label: "Phone", value: formData.phone || "—" },
-              { label: "Persons", value: formData.noOfPerson },
-              { label: "Date", value: formData.showDate || "—" },
-              { label: "Time", value: time },
-            ].map(({ label, value }) => (
-              <div key={label}>
-                <p className="text-xs uppercase tracking-widest text-stone-400">{label}</p>
-                <p className="font-semibold text-stone-700">{String(value)}</p>
-              </div>
-            ))}
-          </div>
         </div>
-
         {/* Bottom accent */}
-        <div className="h-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600" />
+        <div className="h-1 " />
       </div>
     </div>
   );
@@ -318,6 +290,12 @@ export default function TicketBooking() {
     seatNumber: [],
     seatSelectionError: false,
   });
+
+      const childRef = useRef<any>(null);
+
+  const handleClick = () => {
+    window.print();
+  };
 
   function handleChange(key: keyof FormData, value: string | number) {
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -345,7 +323,7 @@ export default function TicketBooking() {
       }
       setStep(3);
     } else {
-      window.print();
+      handleClick();
     }
   }
 
@@ -394,7 +372,7 @@ export default function TicketBooking() {
           {step === 2 && (
             <SeatSelector formData={formData} onSeatClick={handleSeatSelection} />
           )}
-          {step === 3 && <Ticket formData={formData} />}
+          {step === 3 && <Ticket formData={formData}/>}
 
           {/* Footer buttons */}
           <div className="flex items-center justify-between mt-8 pt-5 border-t border-stone-100">

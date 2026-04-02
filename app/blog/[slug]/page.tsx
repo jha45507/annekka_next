@@ -24,7 +24,11 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
    const ImgURI = "https://chaardham.s3.ap-south-1.amazonaws.com/public/";
 
   const h = await headers();
-  const fullUrl = h.get("x-full-url");
+  const Url = h.get("x-full-url");
+
+  const host = h.get('host');
+
+  const fullUrl = Url?.replace(`${host}`, `${IsLive() ? 'www.annekaaheights.com' : 'uat.annekaaheights.com'}`)//`${protocol}://${host})`;
 
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 3600 } });
@@ -88,7 +92,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 export default async function page({params}:PageProps) {
 const { slug } = await params;
   
-  return (
-    <BlogDetails slug={slug} />
+  return (        
+      <BlogDetails slug={slug} />
   )
 }

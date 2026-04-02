@@ -1,13 +1,3 @@
-@media print {
-
-  #navbar,
-  #footer,
-  .no-print,
-  .no-print * {
-    display: none !important;
-  }
-}
-
 
 .top-print-div {
   display: flex;
@@ -223,4 +213,22 @@ body {
   font-size: 9.5px;
   line-height: 1.4;
   margin-top: 2px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #booked-ticket,
+  #booked-ticket * {
+    visibility: visible;
+  }
+
+  #booked-ticket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
 }
