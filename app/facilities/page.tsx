@@ -8,8 +8,8 @@ import TwitterMeta from '@/lib/twitterMata';
 
 export async function generateMetadata( { params  }: any,  parent: ResolvingMetadata): Promise<Metadata> {
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+  const fullUrl = `${process.env.FRONTEND_URI}/facilities`;
+
   return {
     title: 'Facilities at Annekaa Heights for Spiritual Retreats',
     description: "Explore the exceptional facilities at Annekaa Heights, including yoga halls and meditation rooms, to support your wellness and spiritual retreat.",

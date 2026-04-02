@@ -13,8 +13,8 @@ import React from 'react'
 
 export async function generateMetadata( { params  }: any,  parent: ResolvingMetadata): Promise<Metadata> {
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+ 
+  const fullUrl = `${process.env.FRONTEND_URI}/meditation-hall`;
 
   const parentMeta = await parent
   

@@ -23,8 +23,7 @@ export async function generateMetadata( { params,  }: PageProps,  parent: Resolv
   // read route params
    const { slug } = await params;
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+  const fullUrl = `${process.env.FRONTEND_URI}/${slug}`;
 
   // Fetch page / product / blog data
     const req = await fetch(`${BackendURI}/page/slug/${slug}?pageFor=annekaa`, {next: { revalidate: 3600 },})

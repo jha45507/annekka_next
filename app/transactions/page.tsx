@@ -16,8 +16,8 @@ import { headers } from 'next/headers';
 
 export async function generateMetadata(  parent: ResolvingMetadata): Promise<Metadata> {
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+
+  const fullUrl = `${process.env.FRONTEND_URI}/transactions`;
 
   return {
     title: 'Book Your Stay at Annekaa Heights',

@@ -13,8 +13,8 @@ interface PageProps {
 }
 
 export async function generateMetadata( { params,  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+  
+  const fullUrl = `${process.env.FRONTEND_URI}/contact-us`;
 
   return {
     title: 'Contact Annekaa Heights | Book Your Spiritual Retreat',

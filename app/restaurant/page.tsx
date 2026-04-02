@@ -6,8 +6,8 @@ import OpenGraph from '@/lib/openGraph';
 
 export async function generateMetadata( { params  }: any,  parent: ResolvingMetadata): Promise<Metadata> {
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+
+  const fullUrl = `${process.env.FRONTEND_URI}/restaurant`;
   return {
     title: 'Restaurant at Annekaa Heights Serving Delicious Cuisine',
     description: "Enjoy healthy, flavorful meals at the restaurant at Annekaa Heights. Our menu is designed to nourish your body and soul with a variety of wholesome options.",

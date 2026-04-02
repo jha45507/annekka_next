@@ -5,11 +5,8 @@ import { headers } from "next/headers";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 
-  const h = await headers();
-  const host =  h.get('host');
-  const protocol = h.get('x-forwarded-proto');
 
-  const baseUrl = `${protocol}://${host}`;
+  const baseUrl = `${process.env.FRONTEND_URI}`;
 
   type RouteItem = {
   slug: string;

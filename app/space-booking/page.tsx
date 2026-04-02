@@ -13,8 +13,7 @@ interface PageProps {
 export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
    const { slug } = await params;
 
-  const h = await headers();
-  const fullUrl = h.get("x-full-url");
+  const fullUrl = `${process.env.FRONTEND_URI}/space-booking`;
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/room/check-individual-availability?slug=${slug}`, { next: { revalidate: 3600 } });
     const data = await response.json();
