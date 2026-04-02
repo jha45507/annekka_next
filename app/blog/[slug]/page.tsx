@@ -23,12 +23,10 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 
    const ImgURI = "https://chaardham.s3.ap-south-1.amazonaws.com/public/";
 
-  const h = await headers();
-  const Url = h.get("x-full-url");
 
-  const host = h.get("x-forwarded-host") || h.get("host");
 
-  const fullUrl = Url?.replace(`${host}`, `${IsLive() ? 'www.annekaaheights.com' : 'uat.annekaaheights.com'}`)//`${protocol}://${host})`;
+  // const fullUrl =`${IsLive() ? 'www.annekaaheights.com' : 'uat.annekaaheights.com'}`)//`${protocol}://${host})`;
+    const fullUrl = `${process.env.FRONTEND_URI}/blog/${slug}`;
 
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
     const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 3600 } });
@@ -52,7 +50,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     openGraph: {
       locale: "en_US",
       type: "website",
-      url: fullUrl || "https://www.annekaaheights.com",
+      url: fullUrl,
       siteName: "Annekaa Heights",
 
       title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
