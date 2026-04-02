@@ -13,8 +13,12 @@ interface PageProps {
     }
 }
 
-export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata( { params  }: PageProps, searchParams: any,  parent: ResolvingMetadata): Promise<Metadata>{
    let { slug } = await params;
+   const { query } = await searchParams
+// const { query } = searchParams
+
+  console.log(query)
 
    if(InvalidURLs.hasOwnProperty(decodeURIComponent(slug))){
     console.log(InvalidURLs[decodeURIComponent(slug)])
@@ -26,7 +30,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
   const h = await headers();
   const Url = h.get("x-full-url");
 
-  const host = h.get('host');
+  const host = h.get("x-forwarded-host") || h.get("host");
 
   const fullUrl = Url?.replace(`${host}`, `${IsLive() ? 'www.annekaaheights.com' : 'uat.annekaaheights.com'}`)//`${protocol}://${host})`;
 
