@@ -5,7 +5,7 @@ import { asyncFetchApi } from '@/utils/asyncFetchApi'
 
 
 const BlogList = async () => {
-    const req = await fetch(BackendURI + "/annekaaBlog/website");   
+    const req = await fetch(BackendURI + "/annekaaBlog/website",{ cache: "no-store"});   
     const data = await req.json();
     const blogs = data?.data?.blogs;
 
