@@ -29,7 +29,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     const fullUrl = `${process.env.FRONTEND_URI}/blog/${slug}`;
 
     // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
-    const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 3600 } });
+    const response = await fetch( `${BackendURI}/annekaaBlog/slug/${slug}`, { next: { revalidate: 0 } });
     const data = await response.json();
 
     const pageData = data?.data
