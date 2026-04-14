@@ -8,6 +8,7 @@ import IsLive from "@/utils/IsLive";
 import UserSessions from "@/auth/UserSessions";
 import Script from "next/script";
 import { ConfirmProvider } from "@/components/Confirmbox/ContextBox";
+import { AlertProvider } from "@/components/alertBox/AlertProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -157,7 +158,9 @@ export default function RootLayout({
           <UserSessions />
           <Navbar />
           <ConfirmProvider>
+            <AlertProvider>
             {children}
+            </AlertProvider>
           </ConfirmProvider>
           <Footer />
         </ReduxProvider>
