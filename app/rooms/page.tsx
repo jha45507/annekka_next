@@ -4,26 +4,27 @@ import publicAssets from '@/utils/publicApi';
 import { headers } from 'next/headers';
 import BackendURI from '@/utils/BackendURI';
 import { ResolvingMetadata, Metadata } from 'next';
+import { HotelSchema } from '@/schemas/HotelSchema';
 
-interface PageProps { 
-    params: {
-        slug: string
-    }
+interface PageProps {
+  params: {
+    slug: string
+  }
 }
 
-export async function generateMetadata( { params  }: PageProps,  parent: ResolvingMetadata): Promise<Metadata> {
-   const { slug } = await params;
+export async function generateMetadata({ params }: PageProps, parent: ResolvingMetadata): Promise<Metadata> {
+  const { slug } = await params;
 
   const fullUrl = `${process.env.FRONTEND_URI}/rooms`;
-    // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
-    const response = await fetch( `${BackendURI}/room/check-individual-availability?slug=${slug}`, { next: { revalidate: 3600 } });
-    const data = await response.json();
+  // const data = await asyncFetchApi(`/room/check-individual-availability?slug=${slug}`);
+  const response = await fetch(`${BackendURI}/room/check-individual-availability?slug=${slug}`, { next: { revalidate: 3600 } });
+  const data = await response.json();
 
-    const pageData = data?.data
+  const pageData = data?.data
 
   return {
     title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
-      description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
+    description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
 
     alternates: {
       canonical: fullUrl,
@@ -40,7 +41,7 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 
       images: [
         {
-          url:pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
+          url: pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
           width: 1200,
           height: 630,
         },
@@ -50,9 +51,9 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     twitter: {
       card: "summary_large_image",
       site: "@Annekaa_Heights",
-      title:pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
+      title: pageData?.metaTitle || "Annekaa Heights, A Blissful Retreat for Spiritual Escapes",
       description: pageData?.metaDescription || "Find peace and relaxation at Annekaa Heights, where spiritual growth and wellness meet luxurious accommodations and personalized services.",
-      images:[ pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg"],
+      images: [pageData?.images?.[0] ? `${publicAssets}${pageData?.images?.[0]}` : "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg"],
     },
 
     keywords: pageData?.keywords || [
@@ -64,13 +65,24 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
     other: {
       "article:publisher": "https://www.facebook.com/annekaaheights",
       "twitter:domain": "annekaaheights.com",
-       "twitter:url":fullUrl || "https://www.annekaaheights.com",
+      "twitter:url": fullUrl || "https://www.annekaaheights.com",
     },
   };
 }
 
 export default function page() {
   return (
-    <RoomList />
+    <>
+      {
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(HotelSchema),
+          }}
+        />
+      }
+
+      <RoomList />
+    </>
   )
 }

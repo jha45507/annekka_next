@@ -7,6 +7,7 @@ import { Metadata, ResolvingMetadata } from 'next';
 import { asyncFetchApi } from '@/utils/asyncFetchApi';
 import { useBookingStore } from '@/context/bookingStore';
 import publicAssets from '@/utils/publicApi';
+import { HotelSchema } from '@/schemas/HotelSchema';
 
 interface PageProps { 
     params: {
@@ -82,6 +83,16 @@ export async function generateMetadata( { params  }: PageProps,  parent: Resolvi
 export default async function page({params}:PageProps) {
     const {slug} = await params
   return (
+    <>
+      {
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(HotelSchema),
+          }}
+        />
+      }
     <RoomDetails slug={slug} />
+    </>
   )
 }
