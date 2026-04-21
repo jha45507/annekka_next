@@ -1,26 +1,26 @@
 'use client'
 import React, { forwardRef, JSX, useImperativeHandle, useRef } from "react";
+import { IFormData } from "./page";
 
-import './spiritual-show-ticket.css'
-export default  function TicketDesign(Props: Props): JSX.Element {
+export default  function TicketDesign({params, ticketRef}: Props): JSX.Element {
 
-    const {movieNameEn, movieNameHi, durationEn, durationHi, seatNumber, showDate, showTime, ticketNo, noOfPersons, ticketPrice} = Props.params
+    const {movieNameEn, movieNameHi, durationEn, durationHi, seatNumber, showDate, showTime, ticketNo, noOfPersons, ticketPrice} = params
     
 
     
   return (
     <div style={{ marginTop: "1rem", color: "black" }}>
 
-      <div className="ticket-container" id="booked-ticket">
+      <div ref={ticketRef}  className="ticket-container" id="booked-ticket">
         {/* Header Section */}
         <div className="ticket-logo-section">
-          <div className="swastik">卐</div>
-          <div className="brand-name-hi">चार धाम</div>
+          <div className="swastik"><img width={100} src="/logo/Ticket_Logo.png" alt="" /></div>
+          {/* <div className="brand-name-hi">चार धाम</div>
           <div className="brand-name-en">
             <span className="line"></span>
             CHAAR DHAM
             <span className="line"></span>
-          </div>
+          </div> */}
         </div>
 
         <div className="address-section">
@@ -60,7 +60,7 @@ export default  function TicketDesign(Props: Props): JSX.Element {
 
         <div className="details-list">
           <div className="detail-item">
-            <strong>Seat Number / सीट नंबर:</strong> <span>{seatNumber?.map((seat, index) => `${seat}${index < seatNumber.length - 1 ? ', ' : ''}`)}</span>
+            <strong>Seat Number / सीट नंबर:</strong> <span>{seatNumber?.map((seat: string, index: number) => `${seat}${index < seatNumber.length - 1 ? ', ' : ''}`)}</span>
           </div>
           <div className="detail-item">
             <strong>Show Date / शो की तिथि:</strong> <span>{showDate}</span>
@@ -125,7 +125,8 @@ export default  function TicketDesign(Props: Props): JSX.Element {
 
 
 export interface Props {
-  params: TicketProps
+  params: IFormData,
+  ticketRef: React.RefObject<HTMLDivElement>
 }
 
 export interface TicketProps {

@@ -8,6 +8,8 @@ import IsLive from "@/utils/IsLive";
 import UserSessions from "@/auth/UserSessions";
 import Script from "next/script";
 import { ConfirmProvider } from "@/components/Confirmbox/ContextBox";
+import { AlertProvider } from "@/components/alertBox/AlertProvider";
+import { LocalBusinessSchema } from "@/schemas/LocalBusinessSchema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -120,12 +122,44 @@ export default function RootLayout({
           `
           }
         </Script>
+
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17356268700"></script>
+
+        <script>
+         {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'AW-17356268700');`
+          }
+        </script>
+
+        <Script id="google-ads">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'AW-17356268700');
+          `}
+        </Script>
     
+        {/* Organization Schema */}
         {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(Organization),
+            }}
+          />
+        }
+        {/* Local Business Schema */}
+        {
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(LocalBusinessSchema),
             }}
           />
         }
@@ -157,7 +191,9 @@ export default function RootLayout({
           <UserSessions />
           <Navbar />
           <ConfirmProvider>
+            <AlertProvider>
             {children}
+            </AlertProvider>
           </ConfirmProvider>
           <Footer />
         </ReduxProvider>

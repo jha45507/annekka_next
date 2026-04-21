@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Button from './common/UI-Element/Button';
 import { Menu, MenuHandler, MenuList, MenuItem, Typography } from './common/UI-Element';
+import { setLogin } from '@/utils/isLogin';
 
 const Navbar = () => {
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -21,12 +22,14 @@ const Navbar = () => {
     const handleLogout = async () => {
         console.log("Sign out")
         dispatch(deleteUser())
+        setLogin(false);
     }
 
 
 
     const handleOpenSignUpModal = () => {
         dispatch(openMenu())
+        setLogin(true);
         // setDialogOpen(!dialogOpen)
     }
 
