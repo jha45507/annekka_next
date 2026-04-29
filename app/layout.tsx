@@ -187,9 +187,13 @@ export default function RootLayout({
         {/* <!-- End Meta Pixel Code --> */}
 
       </head>
-      <body
-        className={`${poppins.variable} antialiased`}
-      >
+      <body className={`${poppins.variable} antialiased`} >
+
+        {/* <!-- Google Tag Manager (noscript) --> */}
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFP6S6ZX"
+          height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe></noscript>
+        {/* <!-- End Google Tag Manager (noscript) --> */}
+
         <ReduxProvider>
           <UserSessions />
           <Navbar />
