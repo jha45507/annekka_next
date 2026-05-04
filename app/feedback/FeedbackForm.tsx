@@ -10,13 +10,13 @@ const StarRating = ({ name, register, setValue, watch }: any) => {
     const value = watch(name) || 0
 
     return (
-        <div className="flex gap-1">
+        <div className="flex gap-1 w-1/2">
             {[1, 2, 3, 4, 5].map((star) => (
                 <button
                     key={star}
                     type="button"
                     onClick={() => setValue(name, star)}
-                    className={`text-2xl transition-colors ${star <= value ? 'text-yellow-500' : 'text-gray-300'} hover:text-yellow-400`}
+                    className={`text-2xl transition-colors ${star <= value ? 'text-yellow-600' : 'text-gray-400'} hover:text-yellow-500`}
                     aria-label={`${star} star`}
                 >
                     ★
@@ -46,7 +46,7 @@ const FeedbackForm = () => {
             name: "",
             mobile: "",
             dateOfVisit: "",
-            purposeOfVisit: "",
+            purposeOfVisit: [],
             heardFrom: "",
             
             overallStay: 0,
@@ -173,7 +173,7 @@ const FeedbackForm = () => {
                                         {["Pilgrimage", "Business Trip", "Family Trip", "Festival", "Other"].map((option) => (
                                             <label key={option} className="flex items-center gap-2 cursor-pointer para-sm">
                                                 <input
-                                                    type="radio"
+                                                    type="checkbox"
                                                     value={option}
                                                     className="accent-primary w-4 h-4"
                                                     {...register("purposeOfVisit", { required: true })}
@@ -210,7 +210,7 @@ const FeedbackForm = () => {
                     <Card className="bg-bg">
                         <CardBody>
                             <SectionHeading title="STAR RATINGS" />
-                            <p className="para-sm text-subtle mb-4"> <span className='text-yellow-500'>★</span> = Poor &nbsp; <span className='text-yellow-500'>★★</span> = Fair &nbsp; <span className='text-yellow-500'>★★★</span> = Good &nbsp; <span className='text-yellow-500'>★★★★</span> = Very Good &nbsp; <span className='text-yellow-500'>★★★★★</span> = Excellent</p>
+                            <p className="para-sm text-subtle mb-4"> <span className='text-yellow-600'>★</span> = Poor &nbsp; <span className='text-yellow-600'>★★</span> = Fair &nbsp; <span className='text-yellow-600'>★★★</span> = Good &nbsp; <span className='text-yellow-600'>★★★★</span> = Very Good &nbsp; <span className='text-yellow-600'>★★★★★</span> = Excellent</p>
                             <div className="flex flex-col gap-4">
                                 {ratingCategories.map(({ label, name }) => (
                                     <div key={name} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-gray-100 last:border-0">
