@@ -52,7 +52,7 @@ const Footer = () => {
                             {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/annekaa-hights">Annekaa Heights</Link></li> */}
                             <li className='hover:text-secondary marker:text-yellow-500 l '> <Link href="https://chaardham.in/">Chaar Dham</Link></li>
                             <li className='hover:text-secondary marker:text-yellow-500  l '><Link target='_' href="/blog">Blog</Link></li>
-                            {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/donation">Donation</Link></li> */}
+                            <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/investor">Investor</Link></li>
                         </ul>
                     </div>
 
