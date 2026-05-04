@@ -119,7 +119,7 @@ const FeedbackForm = () => {
     }
 
     return (
-        <div className="section">
+        <div className="section max-w-[90%] m-auto">
             <div className="wrapper">
                 <h3 className="heading-secoundary">ANNEKAAA HEIGHTS – GUEST FEEDBACK FORM</h3>
                 {/* <p className="para-sm mt-2 mb-8">
@@ -210,7 +210,7 @@ const FeedbackForm = () => {
                     <Card className="bg-bg">
                         <CardBody>
                             <SectionHeading title="STAR RATINGS" />
-                            <p className="para-sm text-subtle mb-4">★ = Poor &nbsp; ★★ = Fair &nbsp; ★★★ = Good &nbsp; ★★★★ = Very Good &nbsp; ★★★★★ = Excellent</p>
+                            <p className="para-sm text-subtle mb-4"> <span className='text-yellow-500'>★</span> = Poor &nbsp; <span className='text-yellow-500'>★★</span> = Fair &nbsp; <span className='text-yellow-500'>★★★</span> = Good &nbsp; <span className='text-yellow-500'>★★★★</span> = Very Good &nbsp; <span className='text-yellow-500'>★★★★★</span> = Excellent</p>
                             <div className="flex flex-col gap-4">
                                 {ratingCategories.map(({ label, name }) => (
                                     <div key={name} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-gray-100 last:border-0">

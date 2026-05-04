@@ -62,6 +62,7 @@ const Footer = () => {
                             {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/rooms">Room Booking </Link></li> */}
                             <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/space/swami-vivekanand-auditorium">Swami Vivekanand Auditorium</Link></li>
                             <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/space/maa-saraswati-spiritual-hall">Saraswati Spiritual Hall</Link></li>
+                            <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/feedback">Feedback</Link></li>
                             {/* <li className='hover:text-secondary marker:text-yellow-500 l '><Link href="/">Gallery</Link></li> */}
                             <div className="flex gap-5 mt-2">
                                 <Link className="hover:text-secondary" href={"https://www.facebook.com/annekaaheights"}target="_blank" >   
