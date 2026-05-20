@@ -30,9 +30,9 @@ export default function RoomCard({ room, bookingDetails }: any) {
     const roomImagesAlts = useMemo(() => room?.imageAltTags?.slice(0, 5) || [], [room?.imageAltTags]);
     const roomFeatures = useMemo(() => room?.features?.slice(0, 5) || [], [room?.features]);
     const roomPrice = room?.totalRoomPriceWithoutTax || room?.price;
-    const taxRate:any = room && room?.taxRate === undefined ?  undefined :room?.taxRate * 100;
+    const taxRate: any = room && room?.taxRate === undefined ? undefined : room?.taxRate * 100;
     // const taxRate = room?.taxRate * 100;
-    
+
 
     return (
         <Card className='max-w-full mx-auto md:min-w-full'>
@@ -105,6 +105,19 @@ export default function RoomCard({ room, bookingDetails }: any) {
                         </ul>
                     )}
 
+                    {
+                        room?.price < room?.originalPrice && (
+                            <p className='px-2 text-green-600 text-xs'>
+                                Summer cool discount {" "} 
+                                <span className="font-bold ">
+                                    ₹{room?.originalPrice - room?.price}
+                                </span>
+                               {" "}  till 31st July 2026 
+                                
+                            </p>
+                        )
+                    }
+
                     <div>
                         <div className='flex flex-col gap-2'>
 
@@ -126,58 +139,64 @@ export default function RoomCard({ room, bookingDetails }: any) {
                     <div className='flex flex-col justify-start md:justify-center md:items-center gap-8 w-full'>
                         <div className="price ">
                             <div className='flex items-center gap-2 md:justify-center'>
+
+                                {
+                                    room?.price < room?.originalPrice && (
+                                        <p className='text-gray-500 line-through text-sm'>₹{room?.breakfastAllowed ? room?.originalPrice + (room?.minCapacity * room?.breakfastPrice) : room?.originalPrice}</p>
+                                    )
+                                }
                                 <Typography variant="h4" color="blue-gray" className='text-center items-center'> ₹{room?.totalRoomPriceWithoutTax || room?.price}</Typography>
                                 <p className='text-sm'>{room?.noOfDays || 1} Night</p>
                             </div>
                             <div>
-                                <p className={'text-sm md:text-center' + (taxRate === undefined ? " text-red-500" : "") } >
-                                {
-                                    taxRate ? (
-                                        <>
-                                            {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : room.minCapacity} Adults {" | "}
+                                <p className={'text-sm md:text-center' + (taxRate === undefined ? " text-red-500" : "")} >
+                                    {
+                                        taxRate ? (
+                                            <>
+                                                {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : room.minCapacity} Adults {" | "}
 
-                                            {room?.roomType === "DOR" ?
-                                                bookingDetails?.noOfAdults != 0 ?
-                                                    bookingDetails?.noOfAdults + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                {room?.roomType === "DOR" ?
+                                                    bookingDetails?.noOfAdults != 0 ?
+                                                        bookingDetails?.noOfAdults + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                        :
+                                                        room?.minCapacity + " " + pluralize(room?.minCapacity, "Bed")
                                                     :
-                                                    room?.minCapacity + " " + pluralize(room?.minCapacity, "Bed")
-                                                :
-                                                room?.totalRoomsRequired + " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
-                                            }
-                                        </>
-                                ):
-                                    (<>
-                                         {room?.roomType === "DOR" ?
-                                                bookingDetails?.noOfAdults != 0 ?
-                                                    (bookingDetails?.noOfAdults ?? "") + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                    room?.totalRoomsRequired + " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                                }
+                                            </>
+                                        ) :
+                                            (<>
+                                                {room?.roomType === "DOR" ?
+                                                    bookingDetails?.noOfAdults != 0 ?
+                                                        (bookingDetails?.noOfAdults ?? "") + " " + pluralize(bookingDetails?.noOfAdults, "Bed")
+                                                        :
+                                                        (room?.minCapacity ?? "") + " " + pluralize(room?.minCapacity, "Bed")
                                                     :
-                                                    (room?.minCapacity ?? "") + " " + pluralize(room?.minCapacity, "Bed")
-                                                :
-                                                (room?.totalRoomsRequired ?? "")+ " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
-                                            }
-                                    </>)
-                                    
-                                }   
+                                                    (room?.totalRoomsRequired ?? "") + " " + pluralize(room?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                                                }
+                                            </>)
+
+                                    }
                                 </p>
                             </div>
                             <div>
-                                <p className='para-sm text-center'>{(taxRate) ? taxRate + `% tax extra`:"" }</p>
+                                <p className='para-sm text-center'>{(taxRate) ? taxRate + `% tax extra` : ""}</p>
                                 {/* <p className='text-center italic text-xs text-red-600'>With complimentary breakfast</p> */}
                                 <p className='text-center italic text-xs text-red-600'></p>
                             </div>
                         </div>
                         <div className='flex items-center justify-between  gap-5'>
-                            <Link href={ `/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)} >
+                            <Link href={`/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)} >
                                 <Button variant='outlined' >View Details</Button>
                             </Link>
 
                             {!taxRate ?
 
-                            (<Button disabled={true } className='bg-primary cursor-not-allowed!'>Book Now</Button>):
+                                (<Button disabled={true} className='bg-primary cursor-not-allowed!'>Book Now</Button>) :
 
-                            (<Link  href={`/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)}>
-                                <Button className='bg-primary'>Book Now</Button>
-                            </Link>)
+                                (<Link href={`/room/${room?.slug}`} onClick={() => setBookingDetails(bookingDetails)}>
+                                    <Button className='bg-primary'>Book Now</Button>
+                                </Link>)
                             }
                         </div>
                     </div>
