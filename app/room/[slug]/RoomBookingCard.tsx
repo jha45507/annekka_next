@@ -132,7 +132,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
                         <p>
                             {roomData?.noOfDays} {pluralize(roomData?.noOfDays, "Night")} {" | "}
 
-                            {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity} Adults {" | "}, {roomData?.children} Children {" | "}
+                            {bookingDetails?.noOfAdults != 0 ? bookingDetails?.noOfAdults : roomData.minCapacity} Adults {" | "} {roomData?.children} Children {" | "}
 
                             {roomData?.slug === "dormitory" ?
                                 bookingDetails?.noOfAdults != 0 ?
@@ -141,6 +141,18 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
                                     roomData?.minCapacity + " " + pluralize(roomData?.minCapacity, "Bed")
                                 :
                                 roomData?.totalRoomsRequired + " " + pluralize(roomData?.totalRoomsRequired, "Room") || pluralize(1, "Room")
+                            }
+                            {
+                                roomData?.price < roomData?.originalPrice && roomData?.totalRoomsRequired && (
+                                    <p className='pt-2 text-green-600 text-xs'>
+                                        Summer cool discount {" "}
+                                        <span className="font-bold ">
+                                            ₹{(roomData?.originalPrice - roomData?.price) * Number(roomData?.totalRoomsRequired)}
+                                        </span>
+                                        {" "}  till 31st July 2026
+
+                                    </p>
+                                )
                             }
                         </p>
                     </div>
@@ -177,7 +189,13 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
 
                                         </p>
 
-                                        <p>₹{formatNumber(roomData?.totalRoomPriceWithoutTax)}</p>
+                                        <p>{
+                                            roomData?.price < roomData?.originalPrice && roomData?.totalRoomsRequired && (
+                                                <span className="text-gray-500 line-through text-sm">₹{formatNumber((roomData.totalRoomPriceWithoutTax + (roomData?.totalRoomsRequired * (roomData?.originalPrice - roomData?.price))))}</span>
+
+                                            )
+                                        } {" "}
+                                            ₹{formatNumber(roomData?.totalRoomPriceWithoutTax)}</p>
                                     </div>
 
                                     {
@@ -185,7 +203,7 @@ const RoomBookingCard = ({ roomData, bookingDetails, isRoomAvailable, errorMsg, 
 
                                             <div className='flex items-center justify-between border-b p-2'>
                                                 <p> Breakfast</p>
-                                                <p>₹{formatNumber(roomData?.totalBreakfastPriceWithoutTax)}</p>
+                                                <p>₹{formatNumber(roomData?.totalBreakfastPriceWithoutTax)} fsf</p>
                                             </div>
                                         ) : null
                                     }

@@ -16,6 +16,7 @@ import publicAssets from "@/utils/publicApi";
 import Link from "next/link";
 import { Card, CardBody, Typography, Button } from "./UI-Element";
 import { useBookingStore } from "@/context/bookingStore";
+import { formatNumber } from "@/utils/formatNumber";
 
 export default function RoomCard({ room, bookingDetails }: any) {
 
@@ -106,11 +107,11 @@ export default function RoomCard({ room, bookingDetails }: any) {
                     )}
 
                     {
-                        room?.price < room?.originalPrice && (
+                        room?.price < room?.originalPrice && room?.totalRoomsRequired &&(
                             <p className='px-2 text-green-600 text-xs'>
-                                Summer cool discount {" "} 
+                                Summer cool discount {" "}
                                 <span className="font-bold ">
-                                    ₹{room?.originalPrice - room?.price}
+                                    ₹{(room?.originalPrice - room?.price) * Number(room?.totalRoomsRequired)}
                                 </span>
                                {" "}  till 31st July 2026 
                                 
@@ -141,11 +142,15 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             <div className='flex items-center gap-2 md:justify-center'>
 
                                 {
-                                    room?.price < room?.originalPrice && (
-                                        <p className='text-gray-500 line-through text-sm'>₹{room?.breakfastAllowed ? room?.originalPrice + (room?.minCapacity * room?.breakfastPrice) : room?.originalPrice}</p>
+                                    room?.price < room?.originalPrice && room?.totalRoomsRequired && (
+                                        <p className='text-gray-500 line-through text-sm'>
+                                            ₹{
+                                                formatNumber((room.totalRoomPriceWithoutTax + (room?.totalRoomsRequired * (room?.originalPrice - room?.price))))
+                                            }
+                                        </p>
                                     )
                                 }
-                                <Typography variant="h4" color="blue-gray" className='text-center items-center'> ₹{room?.totalRoomPriceWithoutTax || room?.price}</Typography>
+                                <Typography variant="h4" color="blue-gray" className='text-center items-center'> ₹{formatNumber(room?.totalRoomPriceWithoutTax || room?.price)}</Typography>
                                 <p className='text-sm'>{room?.noOfDays || 1} Night</p>
                             </div>
                             <div>
