@@ -186,6 +186,8 @@ export default function RootLayout({
         /></noscript>
         {/* <!-- End Meta Pixel Code --> */}
 
+        <script src="https://t.contentsquare.net/uxa/387e7a210f058.js"></script>
+
       </head>
       <body className={`${poppins.variable} antialiased`} >
 
