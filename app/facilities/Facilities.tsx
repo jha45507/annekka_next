@@ -40,7 +40,7 @@ const Facilities = () => {
         {
             title: "Restaurant",
             desc: "Annekaa Heights provides fine dining restaurants that offer an upscale culinary experience with an elegant ambiance, sophisticated decor, and carefully curated lighting. Expertly prepared dishes made with fresh, seasonal ingredients are served with exceptional hospitality by an attentive and knowledgeable staff.",
-            imgUrl: "resturant-annekaa-heights.png",
+            imgUrl: "Restaurant.webp",
             slug: "/restaurant",
             alt: "Enjoy satvik dinning at Annekaa Heights resturant"
         },
@@ -68,14 +68,14 @@ const Facilities = () => {
         {
             title: "Shankar Meditation Hall",
             desc: "Meditation is a powerful practice that involves training your mind to focus, relax, and become more aware of your thoughts, emotions, and bodily sensations.",
-            imgUrl: "meditation-hall.png",
+            imgUrl: "Shankar Meditation Hall.webp",
             slug: "/meditation-hall",
             alt: "Meditate to begin your balanced life"
         },
         {
             title: "Spiritual Show",
             desc: "“Jai Mata Vaishno Devi Ki” is a spiritual movie that unveils the life history of Mata Vaishno Devi during the Treta Yuga.",
-            imgUrl: "spiritual-show.png",
+            imgUrl: "Spiritual show.webp",
             slug: "/spiritual-show",
             alt: "Watch the journey of Maa Vaishno Devi from her Childhood"
         },
