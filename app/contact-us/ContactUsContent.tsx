@@ -11,8 +11,8 @@ const ContactUsContent = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
         values: {
             name: "",
-            phone: "",
             email: "",
+            phone: "",
             subject: "",
             message: ""
         }
@@ -93,9 +93,18 @@ const ContactUsContent = () => {
                                         <input type="text" placeholder='Name' className='py-2 px-5 rounded-xl outline-none w-full bg-[#ffffff] ' {...register("name", { required: true })} />
                                         <input type="email" placeholder='Email' className='py-2 px-5 rounded-xl outline-none w-full bg-[#ffffff]'  {...register("email", { required: true })} />
                                     </div>
-                                    <div>
-                                        <input type="text" placeholder='Subject' className='py-2 px-5 rounded-xl outline-none w-[100%] bg-[#ffffff]' {...register("subject", { required: true })} />
+                                    {/* <div>
+                                    </div> */}
+                                    <div className='flex gap-2'>
+                                        <input type="text" placeholder='Phone' pattern="/^\+?[1-9]\d{1,14}$/" className='py-2 px-5 rounded-xl outline-none w-[100%] bg-white' {...register("phone", {
+                                            required: "Phone number is required",
+                                            pattern: {
+                                                value: /^\+?[1-9]\d{1,14}$/,
+                                                message: "Invalid phone number",
+                                            },
+                                        })} />
 
+                                        <input type="text" placeholder='Subject' className='py-2 px-5 rounded-xl outline-none w-[100%] bg-[#ffffff]' {...register("subject", { required: true })} />
                                     </div>
                                     <div>
                                         <textarea id="" className='w-full rounded-xl py-2 px-5 outline-none h-[10rem] bg-[#ffffff]' placeholder='Your Message'  {...register("message", { required: true })} />
