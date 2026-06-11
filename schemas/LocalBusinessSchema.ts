@@ -7,7 +7,7 @@ export const LocalBusinessSchema = {
     "telephone": "+91 8272050191",
     "address": {
         "@type": "PostalAddress",
-        "streetAddress": "NH-2 & Bhaktivedanta Swami Marg, Vrindavan, Chhatikara, Adjacent to Chaar Dham",
+        "streetAddress": "Bhaktivedanta Swami Marg, Adjacent to Chaar Dham, Chhatikara, Vrindavan, Uttar Pradesh",
         "addressLocality": "Vrindavan",
         "addressRegion": "Uttar Pradesh",
         "postalCode": "281121",

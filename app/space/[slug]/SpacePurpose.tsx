@@ -17,8 +17,8 @@ const SpacePurpose = ({ hallName,functions }: any) => {
                         })
                     }
                     <div className='para-sm p-3 flex flex-row  items-center gap-5'>
-                    <img src="/logo/icon.png" alt="" width={15} />
-                    <p className=''>{"many more"}</p>
+                    {/* <img src="/logo/icon.png" alt="" width={15} />
+                    <p className=''>{"many more"}</p> */}
                     </div>
                 </div>
             </div>

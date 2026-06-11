@@ -5,7 +5,7 @@
     "image": "https://www.annekaaheights.com/images/herobanner/book-annekaa-heights-now.jpg",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "NH-2 & Bhaktivedanta Swami Marg, Vrindavan, Chhatikara, Adjacent to Chaar Dham",
+      "streetAddress": "Bhaktivedanta Swami Marg, Adjacent to Chaar Dham, Chhatikara, Vrindavan, Uttar Pradesh",
       "addressLocality": "Vrindavan",
       "addressRegion": "Uttar Pradesh",
       "postalCode": "281121",

@@ -17,6 +17,7 @@ import { formatNumber } from '@/utils/formatNumber';
 import { handlePayment, makePayment } from '@/utils/payment';
 import { calculatePercentageAmount } from '@/utils/percentageCal';
 import { useSelector, useDispatch } from 'react-redux';
+import { disableBookingSlot } from '@/utils/disableBookingSlot';
 
 
 const TAX_RATE = 18;
@@ -111,7 +112,7 @@ const BookingDrawer = ({ drawerOpen, toggleDrawer, space, slots }: any) => {
 
             // console.log(data)
             if (data.success) {
-                setAvailableSlots(data?.data?.availableSlots)
+                setAvailableSlots(disableBookingSlot(data?.data?.availableSlots, slots, fromDate));
                 setStep(2)
             }
 

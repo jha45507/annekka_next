@@ -6,6 +6,7 @@ import PrintButton from './PrintButton';
 import { formatDate } from '../../utils/dateCalculationFunction';
 import { formatNumber, toWords } from '../../utils/formatNumber';
 import { pluralize } from '../../utils/grammer';
+import Address from '@/components/Address';
 
 const RoomBookingReceipt = ({ id }: any) => {
 
@@ -36,9 +37,9 @@ const RoomBookingReceipt = ({ id }: any) => {
 
                     <div className='flex flex-col gap-1 justify-center items-center text-[12px]'>
                         <p className="mt-2 text-black text-xl">Dhanya Hospitality Pvt Ltd</p>
-                        <p className="text-sm">
-                            NH-2 & Bhaktivedanta Swami Marg, Vrindavan, Chhatikara, Adjacent to Chaar Dham, Uttar Pradesh - (India) 281121
-                        </p>
+                        <div className="text-sm">
+                            <Address />
+                        </div>
                         <p className="text-sm">
                             GSTIN: 09AAJCG7381E1ZB
                         </p>

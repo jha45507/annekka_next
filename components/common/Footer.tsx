@@ -3,6 +3,7 @@ import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from 'react-icons/fa6'
 import { AiOutlineYoutube } from "react-icons/ai";
 import Link from 'next/link';
+import Address from '../Address';
 
 const Footer = () => {
     return (
@@ -22,7 +23,7 @@ const Footer = () => {
                         <ul className='flex flex-col gap-2 mt-5'>
                             <li className='hover:text-secondary marker:text-yellow-500 '><a href="tel:+919997000603">+91-9997000603, 8272050191</a></li>
                             <li className='hover:text-secondary marker:text-yellow-500 l '><a href="mailto:support@annekaaheights.com">support@annekaaheights.com</a></li>
-                            <li className='marker:text-yellow-500 l '>NH-2 & Bhaktivedanta Swami Marg, Vrindavan, Chhatikara, Adjacent to Chaar Dham, Uttar Pradesh - (India) 281121</li>
+                            <li className='marker:text-yellow-500 l '><Address /></li>
 
                         </ul>
                     </div>

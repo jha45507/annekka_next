@@ -12,6 +12,7 @@
     "bs": "ts-node scripts/getStaticRoutes.ts && next build && next start"
   },
   "dependencies": {
+    "@next/env": "^16.2.9",
     "@reduxjs/toolkit": "^2.11.2",
     "axios": "^1.13.2",
     "cross-env": "^10.1.0",
