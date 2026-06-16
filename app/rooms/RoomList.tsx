@@ -8,11 +8,18 @@ import { Tab } from '@/components/common/UI-Element/Tab';
 import { Tabs } from '@/components/common/UI-Element/Tabs';
 import { TabsHeader } from '@/components/common/UI-Element/TabsHeader';
 import TopFilter2 from '@/components/miscellaneous/TopFilter2';
+import { useBookingStore } from '@/context/bookingStore';
 import { useApi } from '@/utils/apiRequest';
 import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation'
 
 
 const RoomList = () => {
+
+  const router = useRouter();
+   const pathname = usePathname()
+
   const today = new Date();
   today.setHours(12, 0, 0, 0); // Set check-in time to today 12 PM
 
@@ -20,14 +27,15 @@ const RoomList = () => {
   checkOutDate.setDate(checkOutDate.getDate() + 1); // Set check-out to the next day
   // checkOutDate.setHours(11, 0, 0, 0); // Set check-out time to 11 AM
 
-  const [bookingDetails, setBookingDetails] = useState({
-    noOfAdults: 0,
-    noOfRooms: 0,
-    checkInDate: today,
-    checkOutDate: checkOutDate,
-    children: 0,
-    childrenAge: [],
-  });
+  const {bookingDetails, setBookingDetails} =  useBookingStore();
+  // const [bookingDetails, setBookingDetails] = useState({
+  //   noOfAdults: 0,
+  //   noOfRooms: 0,
+  //   checkInDate: today,
+  //   checkOutDate: checkOutDate,
+  //   children: 0,
+  //   childrenAge: [],
+  // });
 
   // const [bookingDetails, setBookingDetails] = useState({
   //   noOfAdults: 0,
@@ -70,7 +78,7 @@ const RoomList = () => {
         {/* <TopFilter bookingDetails={bookingDetails} setBookingDetails={setBookingDetails} handleSearch={handleSearch} /> */}
         <TopFilter2 bookingDetails={bookingDetails} setBookingDetails={setBookingDetails} />
       </div>
-      <div className="wrapper">
+      {pathname !== '/' && <div className="wrapper">
         <Tabs value={breakfastActiveTab} onChange={(value) => setBreakfastActiveTab(value)}>
           <TabsHeader className="mt-10"
             indicatorProps={{
@@ -146,7 +154,7 @@ const RoomList = () => {
         <div className='mt-20'>
           <Chaardham />
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

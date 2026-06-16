@@ -6,6 +6,9 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import { pluralize } from '../../utils/grammer';
 import { Button } from '../common/UI-Element';
 import { DateRange } from 'react-date-range';
+import { usePathname } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+
 
 import { set } from 'date-fns';
 import Popover, { PopoverContent, PopoverHandler } from '../common/UI-Element/popover/Popover2';
@@ -13,6 +16,9 @@ import { IBookingDetails } from '@/type/BookingDetails';
 
 
 const TopFilter2 = ({ bookingDetails, setBookingDetails }: { bookingDetails: IBookingDetails, setBookingDetails: any }) => {
+
+    const pathname = usePathname();
+    const router = useRouter();
     // Calculate the maximum selectable date (90 days from today)
     const today = new Date();
     const maxDate = new Date();
@@ -192,7 +198,7 @@ const TopFilter2 = ({ bookingDetails, setBookingDetails }: { bookingDetails: IBo
                         </Popover>
                     </div>
 
-                    <Button className='bg-primary w-full'>Search</Button>
+                    <Button className='bg-primary w-full' onClick={()=>{pathname ==='/' && router.push('/rooms')}}>Search</Button>
 
                     {open && (
                         <div className='absolute top-[50px] sm:top-[60px] z-50 max-w-full' ref={refOne}>

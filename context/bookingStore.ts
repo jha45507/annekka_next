@@ -6,13 +6,28 @@ import { persist } from 'zustand/middleware';
 
 
 type BookingStore = {
-  bookingDetails: IBookingDetails | null;
+  bookingDetails: IBookingDetails;
   setBookingDetails: (data: IBookingDetails) => void;
   clearBookingDetails: () => void;
 };
 
+const today = new Date();
+  today.setHours(12, 0, 0, 0); // Set check-in time to today 12 PM
+
+  const checkOutDate = new Date(today);
+  checkOutDate.setDate(checkOutDate.getDate() + 1); 
+
+const initialState: IBookingDetails = {
+  noOfAdults: 2,
+  noOfRooms: 1,
+  checkInDate: today,
+  checkOutDate,
+  children: 0,
+  childrenAge: [],
+}
+
 export const useBookingStore = create<BookingStore>((set) => ({
-  bookingDetails: null,
+  bookingDetails:initialState,
 
   setBookingDetails: (data) =>
     set({
@@ -21,6 +36,6 @@ export const useBookingStore = create<BookingStore>((set) => ({
 
   clearBookingDetails: () =>
     set({
-      bookingDetails: null,
+      bookingDetails: initialState,
     }),
 }));

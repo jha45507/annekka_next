@@ -10,19 +10,24 @@ import 'swiper/css/scrollbar';
 import 'swiper/css/effect-fade';
 import SliderNavigationButton from '@/components/common/SliderNavigationButton';
 import Link from 'next/link';
+import {  useEffect, useState } from 'react';
+import Img from '@/components/Image';
+import RoomList from './rooms/RoomList';
 
 export default function HeroSlider() {
+    const [imageIndex, setImageIndex] = useState<number>(Math.floor(Math.random() * 4))
     const images = [
-        '/images/herobanner/book-annekaa-heights-now.jpg',
-        '/images/herobanner/guesthouse-facade.jpg',
-        '/images/herobanner/annekaa-heights-comfortable-rooms.jpg',
-        '/images/hall/vrindavan-banquet-halls.jpg'
+        '/images/herobanner/book-annekaa-heights-now.webp',
+        '/images/herobanner/guesthouse-facade.webp',
+        '/images/herobanner/annekaa-heights-comfortable-rooms.webp',
+        '/images/herobanner/vrindavan-banquet-halls.webp'
     ];
 
     const mImages = [
-        '/images/herobanner/m1.jpg',
-        '/images/herobanner/m2.jpg',
-        '/images/herobanner/m3.jpg',
+        '/images/herobanner/m1.webp',
+        '/images/herobanner/m2.webp',
+        '/images/herobanner/m3.webp',
+        '/images/herobanner/m4.webp',
         // '/images/hall/space_banner.jpg'
     ];
 
@@ -38,7 +43,7 @@ export default function HeroSlider() {
         <>
             {/* For big screen */}
             <div className='hidden md:block'>
-                <Swiper
+                {/* <Swiper
                     modules={[Navigation, Pagination, A11y, Autoplay, Mousewheel, Thumbs]}
                     spaceBetween={0}
                     slidesPerView={1}
@@ -51,7 +56,7 @@ export default function HeroSlider() {
                     {images.map((image, index) => (
                         <SwiperSlide key={index}>
                             <Link href={image === "/images/hall/space_banner1.jpg" ? "/space-booking" : "/rooms"}>
-                            {/* <Link to={image === "/images/hall/space_banner.jpg" ? "/space" : "/rooms"}> */}
+                           
                                 <img className="w-full h-auto object-cover" src={image} alt={altTexts[index+1]} />
                             </Link>
                         </SwiperSlide>
@@ -59,11 +64,16 @@ export default function HeroSlider() {
 
                     <SliderNavigationButton direction={"left"} />
                     <SliderNavigationButton direction={"right"} />
-                </Swiper>
+                </Swiper> */}
+
+                 <Link href={imageIndex == 3 ? "/space-booking" : "/rooms"}>
+                            {/* <Link to={image === "/images/hall/space_banner.jpg" ? "/space" : "/rooms"}> */}
+                                <Img className="w-full object-cover" src={images[imageIndex]} alt={altTexts[imageIndex+1]} width={1800} height={580} />
+                            </Link>
             </div>
 
             <div className='block md:hidden'>
-                <Swiper
+                {/* <Swiper
                     modules={[Navigation, Pagination, A11y, Autoplay, Mousewheel, Thumbs]}
                     spaceBetween={0}
                     slidesPerView={1}
@@ -81,8 +91,11 @@ export default function HeroSlider() {
 
                     <SliderNavigationButton direction={"left"} />
                     <SliderNavigationButton direction={"right"} />
-                </Swiper>
+                </Swiper> */}
+
+                    <Img className="w-full h-auto object-cover" src={mImages[imageIndex]} alt={altTexts[imageIndex+1]} width={400} height={430} />
             </div>
+            <RoomList />
         </>
     )
 }

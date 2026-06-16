@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   /* config options here */
   images: {
+     formats: ['image/webp'],
+    deviceSizes: [640, 768, 1024, 1280, 1536, 1920],
+    qualities: [50, 75, 100], // needed if you ever pass quality !== 75
+    minimumCacheTTL: 60 * 60 * 24 * 30, // optional: cache 30 days instead of the new 4h default
     localPatterns: [
       {
         pathname: '/images/**',

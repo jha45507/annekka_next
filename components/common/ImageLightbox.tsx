@@ -25,7 +25,7 @@ export default function ImageLightbox({ open, setOpen, images,index=0 }: any) {
         slides={images.map(({ url, title, description }: any) => ({ src: url,title,description }))}
         labels={{ Next: "Next slide", Previous: "Previous Slide" }}
         styles={{
-          root: { backgroundColor: "black", opacity: ".95" },
+          root: { backgroundColor: "black", opacity: "1" },
           container: { backgroundColor: "transparent", zIndex: 12 },
           slide: { zIndex: 123 },
           captionsDescription:{textAlign:"center"}

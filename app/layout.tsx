@@ -10,6 +10,7 @@ import Script from "next/script";
 import { ConfirmProvider } from "@/components/Confirmbox/ContextBox";
 import { AlertProvider } from "@/components/alertBox/AlertProvider";
 import { LocalBusinessSchema } from "@/schemas/LocalBusinessSchema";
+import OfferPopUp from "@/components/offerPopOp/OfferPopUp";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -199,6 +200,7 @@ export default function RootLayout({
         <ReduxProvider>
           <UserSessions />
           <Navbar />
+          <OfferPopUp />
           <ConfirmProvider>
             <AlertProvider>
             {children}
