@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import Img from "../Image";
+import Link from "next/link";
 
 export default function OfferPopUp() {
   const expiryDate = "2026-07-31";
@@ -34,7 +35,7 @@ export default function OfferPopUp() {
 
     const closeBtnTimer = setTimeout(() => {
       setShowCloseBtn(true);
-    }, 5000);
+    }, 2000);
 
     return () => clearTimeout(closeBtnTimer);
   }, [isOpen]);
@@ -57,7 +58,7 @@ export default function OfferPopUp() {
               <IoIosCloseCircleOutline className="text-3xl sm:text-4xl text-white bg-black rounded-full" />
             </button>
           )}
-
+          <Link href="/rooms" onClick={closePopUp} >
           <Img
             src="/images/offers/10_percent_off.png"
             alt="10% off"
@@ -74,6 +75,7 @@ export default function OfferPopUp() {
               object-contain
             "
           />
+          </Link>
         </div>
       </div>
     </div>
