@@ -1,9 +1,10 @@
+import Img from '@/components/Image';
 import React from 'react'
 
 const Hero = () => {
   return (
     <div className='relative w-full'>
-      <img src="/images/herobanner2.jpg" alt="" className='w-[100%]' />
+      <Img src="/images/herobanner2.jpg" alt="" className='w-[100%]' />
 
       {/* <div className='absolute w-full h-full top-0 left-0 right-0 bg-transparent flex justify-center items-start'>
         <img src="/logo/logoTransparent.png" alt="" className='w-[300px] z-10 relative top-2' />

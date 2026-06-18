@@ -1,5 +1,6 @@
 import { countriesData } from '@/utils/CountriesData';
 import React, { useEffect, useRef, useState } from 'react'
+import Img from '../Image';
 
 export default function SelectCity({ countryCode, setCountryCode}: any) {
    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -75,7 +76,7 @@ export default function SelectCity({ countryCode, setCountryCode}: any) {
       >
         {selectedCountry ? (
           <>
-            <img 
+            <Img 
               src={selectedCountry.flag} 
               alt={selectedCountry.name}
               className="w-6 h-4 object-cover rounded"
@@ -125,7 +126,7 @@ export default function SelectCity({ countryCode, setCountryCode}: any) {
                       selectedCountry?.code === code ? 'bg-blue-50' : ''
                     }`}
                   >
-                    <img 
+                    <Img 
                       src={country.flags.png} 
                       alt={country.name.common}
                       className="w-6 h-4 object-cover rounded"

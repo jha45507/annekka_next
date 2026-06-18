@@ -1,4 +1,5 @@
 import BannerPrimary from '@/components/common/BannerPrimary'
+import Img from '@/components/Image';
 
 
 
@@ -62,7 +63,7 @@ export default function page() {
         <div className=' mt-20 '>
           <h1 className='heading '>Kailash Yoga Hall</h1>
           <div className='flex flex-col lg:flex-row gap-5 mt-10 justify-center items-center'>
-            <img src="/images/yoga/Kailash-Yoga-Hall.webp" alt="Hall build speically for guest to enjoy free yoga sessions" className='max-w-[30rem]' />
+            <Img src="/images/yoga/Kailash-Yoga-Hall.webp" alt="Hall build speically for guest to enjoy free yoga sessions" className='max-w-[30rem]' />
             <div>
               <p className='para text-justify'>
                 The Yoga Hall inside Annekaa Heights is not just a place for yoga but a heaven for seekers of holistic well-being. Providing a well-equipped and serene place for practising yoga, this place is surrounded by the spiritual ambiance of Chaar Dhaam; and this spacious hall invites guests to connect visitors with their mind, body, and soul through traditional yoga sessions, pranayama, and wellness workshops. Whether a person is a new joinee or an advanced practitioner, the Yoga Hall at the Annekaa Heights provides the ideal surroundings to restore balance, rejuvenate, and embrace a better and healthier lifestyle amidst the spiritual vibrations of Vrindavan.
@@ -77,7 +78,7 @@ export default function page() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-10">
             {facilities.map((text, i) => (
               <div key={i} className="shadow p-3 rounded-md">
-                <img src={imgPath[i]} alt={imgAlts[i]} className="w-full h-32 object-cover rounded" />
+                <Img src={imgPath[i]} alt={imgAlts[i]} className="w-full h-32 object-cover rounded" />
                 <h3 className="font-semibold text-center mt-2 text-lg">{heading[i]}</h3>
                 <p className="para-sm text-center mt-1">{text}</p>
               </div>

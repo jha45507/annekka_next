@@ -1,5 +1,6 @@
 
 import { Card, CardHeader, CardBody, CardFooter } from '@/components/common/UI-Element';
+import Img from '@/components/Image';
 import { formatDate } from '@/utils/dateCalculationFunction';
 import publicAssets from '@/utils/publicApi';
 import Link from 'next/link';
@@ -14,7 +15,7 @@ export const BlogCard = ({blog}: any)=>{
     <Link href={`/blog/${blog.slug}`} className='cursor-pointer z-0 '>
       <Card className='overflow-hidden group bg-clip-border bg-[#e9f3f8]!'>
         <CardHeader floated={false} className='m-4'>
-          <img src={assetUrl + blog?.thumbnail} alt={blog.slug} width={700} height={500} style={{ width: "100%",height:"auto"}} className='w-full transition-transform duration-300 group-hover:scale-105'
+          <Img src={assetUrl + blog?.thumbnail} alt={blog.slug} width={458} height={327} priority className='w-full h-auto transition-transform duration-300 group-hover:scale-105'
             
           />
         </CardHeader>

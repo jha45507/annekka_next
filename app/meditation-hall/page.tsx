@@ -1,4 +1,5 @@
 import BannerPrimary from '@/components/common/BannerPrimary'
+import Img from '@/components/Image';
 import { ResolvingMetadata, Metadata } from 'next';
 import { headers } from 'next/headers';
 import React from 'react'
@@ -117,7 +118,7 @@ export default function page() {
         <div className=' mt-20 '>
           <h1 className='heading '>Shankar Meditation Hall</h1>
           <div className='flex flex-col lg:flex-row gap-5 mt-10'>
-            <img src="/images/meditation/card.webp" alt="" />
+            <Img src="/images/meditation/card.webp" alt="" />
 
             <div>
               <p className='para text-justify'>
@@ -138,7 +139,7 @@ export default function page() {
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-10'>
             {facilities?.map((facility, i) => {
               return <div key={i} className='shadow p-1 rounded-sm'>
-                <img src={`/images/meditation/${facility.img}`} alt={facility.alt} className='w-full' />
+                <Img src={`/images/meditation/${facility.img}`} alt={facility.alt} className='w-full' />
                 <p className='para-sm text-center mt-1'>{facility.title}</p>
               </div>
             })}

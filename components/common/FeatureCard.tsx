@@ -1,5 +1,6 @@
 import publicAssets from "@/utils/publicApi";
 import Link from "next/link";
+import Img from "../Image";
 
 const FeatureCard = ({slug,pageImages,pageTitle,pageContent}: any) => {
 
@@ -8,7 +9,7 @@ const FeatureCard = ({slug,pageImages,pageTitle,pageContent}: any) => {
     return (
         <Link href={slug ? `/${slug}` : ""} className='shadow flex flex-col md:flex-row  gap-10 p-2'>
             <div className="image min-w-[30%] max-w-[100%] sm:max-w-[50%] md:max-w-[70%]" >
-                <img src={assetUrl+ pageImages[0]} alt='chardham' className="w-full" />
+                <Img src={assetUrl+ pageImages[0]} alt='chardham' className="w-full" />
             </div>
             <div className="content">
                 <h3 className='heading-md !text-primary'>{pageTitle}</h3>

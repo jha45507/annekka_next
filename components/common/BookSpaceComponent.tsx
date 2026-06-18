@@ -19,6 +19,7 @@ import Link from 'next/link'
 import { Card, CardBody, Button } from './UI-Element'
 import { formatNumber } from '@/utils/formatNumber'
 import { useSpaceBookingStore } from '@/context/spaceBookingStore'
+import Img from '../Image'
 
 export default function BookSpaceComponent() {
     const url = `/space?site=annekaa&limit=30`
@@ -76,7 +77,7 @@ const SpaceCard = ({ data }: any) => {
                             roomImages?.map((imgUrl: any, i:number) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
+                                        <Img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
                                     </SwiperSlide>
                                 )
                             })
@@ -97,7 +98,7 @@ const SpaceCard = ({ data }: any) => {
                             roomImages?.map((imgUrl: any, i: number) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} className='w-full h-[40px] sm:h-auto md:h-[40px]' />
+                                        <Img src={domain + imgUrl} alt={""} className='w-full h-[40px] sm:h-auto md:h-[40px]' />
                                     </SwiperSlide>
                                 )
                             })

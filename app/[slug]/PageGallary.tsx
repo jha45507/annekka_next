@@ -1,3 +1,4 @@
+import Img from "@/components/Image";
 import publicAssets from "@/utils/publicApi";
 
 const PageGallary = ({ images }: any) => {
@@ -12,7 +13,7 @@ const PageGallary = ({ images }: any) => {
 
                 {
                     images?.map((imageURL: any) => {
-                        return <img key={imageURL} src={assetUrl + imageURL} alt="" />
+                        return <Img key={imageURL} src={assetUrl + imageURL} alt="" />
                     })
                 }
             </div>

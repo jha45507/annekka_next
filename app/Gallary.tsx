@@ -1,6 +1,7 @@
 
 'use client';
 import ImageLightbox from '@/components/common/ImageLightbox';
+import Img from '@/components/Image';
 import React, { useState } from 'react'
 
 
@@ -43,7 +44,7 @@ const Gallary = () => {
                     {images.map((image, index) => (
                         <div className="gallery-clm relative group cursor-pointer" key={index} onClick={e => openImageLightbox(index)} >
 
-                            <img src={image.url} alt={image.alt} className="gallery-img w-full h-full object-cover rounded-lg" />
+                            <Img src={image.url} alt={image.alt} className="gallery-img w-full h-full object-cover rounded-lg" />
                             <p className='text-center mt-1 para-sm'>{image?.title}</p>
 
                         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins  } from "next/font/google";
+import {Poppins  } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import ReduxProvider from "@/context/provider";
@@ -12,15 +12,6 @@ import { AlertProvider } from "@/components/alertBox/AlertProvider";
 import { LocalBusinessSchema } from "@/schemas/LocalBusinessSchema";
 import OfferPopUp from "@/components/offerPopOp/OfferPopUp";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -111,9 +102,9 @@ export default function RootLayout({
       <head>
         <meta name="google-site-verification" content="bFGAxsDiv8w8iMLWt-FZbZdeEk1Rb4wbLr9XXiFLVoA" />
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLCVL22DRV"></script>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-PLCVL22DRV" strategy="lazyOnload"></Script>
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || []; 
             function gtag(){dataLayer.push(arguments);} 
@@ -125,7 +116,7 @@ export default function RootLayout({
         </Script>
 
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17356268700"></script>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=AW-17356268700" strategy="lazyOnload"></Script>
 
         <script>
          {`window.dataLayer = window.dataLayer || [];
@@ -187,7 +178,7 @@ export default function RootLayout({
         /></noscript>
         {/* <!-- End Meta Pixel Code --> */}
 
-        <script src="https://t.contentsquare.net/uxa/387e7a210f058.js"></script>
+        <Script src="https://t.contentsquare.net/uxa/387e7a210f058.js" strategy="lazyOnload"></Script>
 
       </head>
       <body className={`${poppins.variable} antialiased`} >

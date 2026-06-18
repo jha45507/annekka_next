@@ -8,6 +8,7 @@ import BlogHelmet from './BlogHelmet';
 import { InlineShareButtons } from 'sharethis-reactjs';
 import publicAssets from '@/utils/publicApi';
 import PageContent from '@/app/[slug]/PageContent';
+import Img from '@/components/Image';
 
 const BlogDetails = ({slug}: any) => {
     // const params = useParams();
@@ -35,19 +36,20 @@ const BlogDetails = ({slug}: any) => {
                     <h1 className='heading mt-10'>{blogData?.title}</h1>
                 </div>
                 <div className="banner relative">
-                    <img
+                    <Img
                         src={assetUrl + blogData?.thumbnail}
                         className='w-full h-full  mx-auto mt-5'
                         width={700}         //no use
                         height={500}        //no use
                         alt={blogData?.imageAltTag ?? blogData?.title}
+                        priority
                     />
                 </div>
                 <div className="blog-meta flex items-center gap-5 w-full p-2">
                     <p className='para-sm flex items-center gap-2'>Author :
-                        <img src={"/logo/favicon2.jpg"} alt="blog author" width={50} height={50} className='w-4 h-4  ' />
+                        <Img src={"/logo/favicon2.jpg"} alt="blog author" width={50} height={50} className='w-4 h-4  ' />
                         {blogData?.author?.name}
-                        {/* <img src={assetUrl + blogData?.author?.profileUrl} alt="blog author" width={50} height={50} className='w-7 h-7 rounded-full border  ' />
+                        {/* <Img src={assetUrl + blogData?.author?.profileUrl} alt="blog author" width={50} height={50} className='w-7 h-7 rounded-full border  ' />
                         {blogData?.author?.name} */}
                     </p>
                     <p className='para-sm'>{formatDate(blogData?.createdAt)}</p>

@@ -8,6 +8,7 @@ import { pluralize } from '../../utils/grammer';
 import publicAssets from '@/utils/publicApi';
 import { Card, CardBody, Typography, Button } from '@/components/common/UI-Element';
 import Link from 'next/link';
+import Img from '@/components/Image';
 
 
 const RoomBookingCard = ({ booking, openCancellationModal }: any) => {
@@ -35,12 +36,12 @@ const RoomBookingCard = ({ booking, openCancellationModal }: any) => {
             <CardBody className='flex gap-5 flex-col sm:flex-row  relative'>
 
                 <div className=' flex justify-center w-full sm:w-[200px] h-full relative'>
-                    <img src={assetUrl + booking?.roomId?.images?.[0]} alt="" className='w-full h-full rounded-lg' />
+                    <Img src={assetUrl + booking?.roomId?.images?.[0]} alt="" className='w-full h-full rounded-lg' />
 
                     {
                         booking?.bookingStatus === "cancelled" && (
 
-                            <img src="/images/cancelled2.png" alt="" className='absolute w-[60%] md:w-[80%]' />
+                            <Img src="/images/cancelled2.png" alt="" className='absolute w-[60%] md:w-[80%]' />
                         )
                     }
                 </div>

@@ -1,3 +1,4 @@
+import Img from "@/components/Image";
 import publicAssets from "@/utils/publicApi";
 
 const PageImages = ({ images }: any) => {
@@ -10,7 +11,7 @@ const PageImages = ({ images }: any) => {
                 {
                     images?.slice(0, 1)?.map((url: any, i:number) => {
 
-                        return <img key={i} src={assetUrl + url} alt="" className='w-full border-4 md:max-w-[50%]  ' loading="lazy"   />
+                        return <Img key={i} src={assetUrl + url} alt="" className='w-full border-4 md:max-w-[50%]  ' priority   />
                     })
                 }
 

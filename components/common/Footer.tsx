@@ -4,10 +4,11 @@ import { FaXTwitter } from 'react-icons/fa6'
 import { AiOutlineYoutube } from "react-icons/ai";
 import Link from 'next/link';
 import Address from '../Address';
+import Img from '../Image';
 
 const Footer = () => {
     return (
-        <section id='footer' className='mt-10 bg-primary text-white py-10 '>
+        <section id='footer' className='mt-10 bg-primary text-white py-10 min-h-80'>
 
             <div className="wrapper">
    
@@ -16,7 +17,7 @@ const Footer = () => {
                 <div className="parent-footer-section footer-content grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
                     <div>
                         {/* <h3 className='heading-secoundary !text-white flex gap-2 items-center'> */}
-                                <img src="/logo/AHlogoTrans.png" alt="Annekaa Heights Guest House" className='w-[90%] mx-auto sm:mx-0' />
+                                <Img src="/logo/AHlogoTrans.png" alt="Annekaa Heights Guest House" className='w-[90%] mx-auto sm:mx-0' width={928} height={309} />
                                 {/* <img src="/logo/AHlogo.png" alt="" className='w-[90%]' /> */}
 
                             {/* </h3> */}

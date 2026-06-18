@@ -1,6 +1,7 @@
 'use client'
 import React, { forwardRef, JSX, useImperativeHandle, useRef } from "react";
 import { IFormData } from "./page";
+import Img from "@/components/Image";
 
 export default  function TicketDesign({params, ticketRef}: Props): JSX.Element {
 
@@ -14,7 +15,7 @@ export default  function TicketDesign({params, ticketRef}: Props): JSX.Element {
       <div ref={ticketRef}  className="ticket-container" id="booked-ticket">
         {/* Header Section */}
         <div className="ticket-logo-section">
-          <div className="swastik"><img width={100} src="/logo/Ticket_Logo.png" alt="" /></div>
+          <div className="swastik"><Img width={100} height={100} src="/logo/Ticket_Logo.png" alt="" /></div>
           {/* <div className="brand-name-hi">चार धाम</div>
           <div className="brand-name-en">
             <span className="line"></span>

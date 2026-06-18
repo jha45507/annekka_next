@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 import Button from './common/UI-Element/Button';
 import { Menu, MenuHandler, MenuList, MenuItem, Typography } from './common/UI-Element';
 import { setLogin } from '@/utils/isLogin';
+import Img from './Image';
 
 const Navbar = () => {
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -43,7 +44,7 @@ const Navbar = () => {
             <div id="navbar" className='flex flex-col md:flex-col-reverse bg-white border-b border-gray-300  sticky top-0 left-0 right-0 z-40 '>
 
                 {/* Mini Chaardham nav */}
-                <div className="w-full 0 wrapper flex flex-row  gap-5 justify-between  items-center px-2 py-0" >
+                {/* <div className="w-full 0 wrapper flex flex-row  gap-5 justify-between  items-center px-2 py-0" >
 
                     
 
@@ -51,7 +52,7 @@ const Navbar = () => {
 
                     <div className='flex flex-col  items-end md:hidden  '>
                         <Link href={"https://www.chaardham.in"}>
-                            <img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px]' />
+                            <Img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px]' />
                         </Link>
                     </div>
 
@@ -66,11 +67,11 @@ const Navbar = () => {
                             )
                         }
                     </div>
-                </div>
+                </div> */}
 
 
                 {/* Main Annekaa Navbar */}
-                <div className="pb-4 sm:p-2">
+                <div className="sm:p-2">
                     {/* Top nav */}
                     <div className='wrapper flex items-center justify-between '>
 
@@ -82,7 +83,7 @@ const Navbar = () => {
                             </Link> */}
 
                             <Link href={"/"} className='flex md:flex-col items-center gap-2 md:gap-0 '>
-                                <img src="/logo/favicon2.jpg" alt="Annekaa Heights Logo" className='w-[40px] sm:w-[50px] ' />
+                                <Img src="/logo/favicon2.jpg" alt="Annekaa Heights Logo" className='w-[40px] sm:w-[50px] ' width={50} height={50}/>
                                 <div className='flex flex-col items-center gap-0 leading-[1] '>
                                     <h2 className=' logo-font '>Annekaa Heights</h2>
                                     <span className='para-sm !text-red-400  !text-[10px] sm:!text-[11px]'>Experience spiritual journey</span>
@@ -157,13 +158,24 @@ const Navbar = () => {
 
                         </ul>
                         </nav>
-                        <div>
+                        <div className='flex items-center justify-center'>
+                             <div className='md:hidden'>
+                                {
+                                    user._id ? (
+
+                                        <ProfileMenu handleLogout={handleLogout} />
+                                    ) : (
+
+                                        <Button variant='filled' size='sm' className='bg-primary m-3 ' onClick={handleOpenSignUpModal}>Sign up</Button>
+                                    )
+                                }
+                            </div>
                             <IoMenu size={30} className='cursor-pointer block md:hidden' onClick={toggleDrawer} />
                         </div>
                         <div className=' hidden md:flex  flex-col  items-end   '>
                             <span className=' font-[400] hidden sm:block'>Adjacent to</span>
                             <Link href={"https://www.chaardham.in"}>
-                                <img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px] ' />
+                                <Img src="/images/chaardham-vrindavan.png" alt="Chaar Dham Temple Vrindavan" className='w-[150px] ' />
                             </Link>
                         </div>
                         <div className='hidden md:block'>
@@ -339,7 +351,7 @@ function ProfileMenu({ handleLogout }: any) {
                     color="blue-gray"
                     className="flex items-center gap-1 rounded-full py-0.5 pr-2 pl-0.5 lg:ml-auto"
                 >
-                    <img src="/images/profile.png" width={30} height={30} alt="" />
+                    <Img src="/images/profile.png" width={30} height={30} alt="" />
                     <FaAngleDown
                         strokeWidth={2.5}
                         className={`h-3 w-3 transition-transform ${isMenuOpen ? "rotate-180" : ""

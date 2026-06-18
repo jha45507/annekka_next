@@ -68,7 +68,7 @@ export default function HeroSlider() {
 
                  <Link href={imageIndex == 3 ? "/space-booking" : "/rooms"}>
                             {/* <Link to={image === "/images/hall/space_banner.jpg" ? "/space" : "/rooms"}> */}
-                                <Img className="w-full object-cover" src={images[imageIndex]} alt={altTexts[imageIndex+1]} width={1800} height={580} />
+                                <Img className="w-full object-cover" src={images[imageIndex]} alt={altTexts[imageIndex+1]} width={1800} height={580} priority />
                             </Link>
             </div>
 
@@ -93,7 +93,7 @@ export default function HeroSlider() {
                     <SliderNavigationButton direction={"right"} />
                 </Swiper> */}
 
-                    <Img className="w-full h-auto object-cover" src={mImages[imageIndex]} alt={altTexts[imageIndex+1]} width={400} height={430} />
+                    <Img className="w-full h-auto object-cover" src={mImages[imageIndex]} alt={altTexts[imageIndex+1]} width={400} height={430} priority />
             </div>
             <RoomList />
         </>

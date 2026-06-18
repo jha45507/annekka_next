@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Card, CardBody, Typography, Button } from "./UI-Element";
 import { useBookingStore } from "@/context/bookingStore";
 import { formatNumber } from "@/utils/formatNumber";
+import Img from "../Image";
 
 export default function RoomCard({ room, bookingDetails }: any) {
 
@@ -54,7 +55,7 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             roomImages?.map((imgUrl: any, i: any) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
+                                        <Img src={domain + imgUrl} alt={roomImagesAlts[i]} className='h-full w-full' />
                                     </SwiperSlide>
                                 )
                             })
@@ -75,7 +76,7 @@ export default function RoomCard({ room, bookingDetails }: any) {
                             roomImages?.map((imgUrl: any, i: number) => {
                                 return (
                                     <SwiperSlide key={i}>
-                                        <img src={domain + imgUrl} className='w-full h-[40px] sm:h-auto md:h-[40px]' />
+                                        <Img src={domain + imgUrl} alt="" className='w-full h-[40px] sm:h-auto md:h-[40px]' />
                                     </SwiperSlide>
                                 )
                             })

@@ -2,6 +2,17 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    inlineCss: true,
+    cssChunking: 'strict', // or 'strict' for more aggressive chunking
+    optimizePackageImports: [
+      'react-icons',
+      'swiper',
+      'react-datepicker',
+      'react-date-range',
+      'yet-another-react-lightbox',
+    ],
+  },
   /* config options here */
   images: {
      formats: ['image/webp'],
@@ -11,6 +22,10 @@ const nextConfig: NextConfig = {
     localPatterns: [
       {
         pathname: '/images/**',
+        search: '',
+      },
+      {
+        pathname: '/logo/**',
         search: '',
       },
     ],

@@ -1,3 +1,4 @@
+import Img from "@/components/Image"
 
 const SpaceSpecilities = () => {
 
@@ -32,7 +33,7 @@ const SpaceSpecilities = () => {
 
                 {specialities?.map((item,i)=>{
                     return <div key={i}>
-                        <img src={`/images/hall/sp${i}.webp`} alt=""  className='h-[150px]'/>
+                        <Img src={`/images/hall/sp${i}.webp`} alt=""  className='h-[150px]'/>
                         <p className='para-sm text-sm text-center mt-2'>{item.title}</p>
                     </div>
                 })}

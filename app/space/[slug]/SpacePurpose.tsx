@@ -1,3 +1,4 @@
+import Img from "@/components/Image"
 
 const SpacePurpose = ({ hallName,functions }: any) => {
 
@@ -10,7 +11,7 @@ const SpacePurpose = ({ hallName,functions }: any) => {
                     {
                         functions?.map((item: any, i: number) => {
                             return <div key={i} className='para-sm p-3 flex flex-row  items-center gap-2'>
-                                <img src="/logo/icon.png" alt="" width={15} />
+                                <Img src="/logo/icon.png" alt="" width={15} />
                                 <p className=''>{item}</p>
 
                             </div>

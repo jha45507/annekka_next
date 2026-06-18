@@ -3,7 +3,8 @@
 @import url('../public/style/spiritual-show-ticket.css');
 @font-face {
   font-family: myFirstFont;
-  src: url('/cocogoose-classic-trial/Cocogoose-Classic-Medium-trial.ttf');
+  src: url('/cocogoose-classic-trial/Cocogoose-Classic-Medium-trial.ttf')  format('truetype');
+  font-display: swap;
 }
 
 @import "tailwindcss";

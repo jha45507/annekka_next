@@ -1,6 +1,7 @@
 'use client';
 import LoadingScreen from '@/components/common/LoadingScreen';
 import { Button } from '@/components/common/UI-Element';
+import Img from '@/components/Image';
 import { authApi } from '@/utils/apiRequest';
 import { formatNumber } from '@/utils/formatNumber';
 import Link from 'next/link';
@@ -99,7 +100,7 @@ export default function PaymentSuccess({status, type, id}:PageProps) {
                 <div className='flex justify-center items-center gap-5 flex-col'>
 
                     <h1 className='heading-md !text-3xl'>Payment {status === 'success' ? 'Successful' : 'Failed'}</h1>
-                    <img src={imageUrl} alt="" className='w-[100px] h-[100px]' />
+                    <Img src={imageUrl} alt="" className='w-[100px] h-[100px]' />
 
                     {
                         bookingData && (

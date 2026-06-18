@@ -1,4 +1,5 @@
 import React from 'react';
+import Img from '../Image';
 
 const BannerRounded = ({ url }: any) => {
   return (
@@ -6,7 +7,7 @@ const BannerRounded = ({ url }: any) => {
       className="wrapper overflow-hidden !mt-10 rounded-2xl w-full  "
         
     >
-      <img src={url} alt=""  className="w-full  bg-no-repeat bg-cover  bg-center"/>
+      <Img src={url} alt=""  className="w-full  bg-no-repeat bg-cover  bg-center"/>
 
 
     </section>

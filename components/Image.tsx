@@ -10,6 +10,7 @@ type ImgProps = {
   width?: number;
   height?: number;
   priority?: boolean;
+  sizes?: string;
 };
 
 export default function Img({
@@ -19,6 +20,7 @@ export default function Img({
   width = 1200,
   height = 560,
   priority = false,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1200px"
 }: ImgProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -52,7 +54,7 @@ export default function Img({
       priority={priority}
       fetchPriority={priority ? "high" : "auto"}
       quality={85}
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1200px"
+      sizes={sizes}
       loading={priority ? "eager" : "lazy"}
       className={className}
       onError={() => {

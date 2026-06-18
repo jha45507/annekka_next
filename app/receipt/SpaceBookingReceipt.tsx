@@ -4,6 +4,7 @@ import PrintButton from './PrintButton';
 import { formatDate, formatTime } from '../../utils/dateCalculationFunction';
 import { formatNumber, toWords } from '../../utils/formatNumber';
 import Address from '@/components/Address';
+import Img from '@/components/Image';
 
 const SpaceBookingReceipt = ({ id }: any) => {
 
@@ -23,7 +24,7 @@ const SpaceBookingReceipt = ({ id }: any) => {
                 <header className=" mb-6 flex flex-col gap-0 ">
 
                     <div className="flex flex-col items-center border-r-2">
-                        <img src="/logo/annekaa-heights-logo.png" alt="Annekaa Heights Guest House" className="w-[40%] mb-2" />
+                        <Img src="/logo/annekaa-heights-logo.png" alt="Annekaa Heights Guest House" className="w-[40%] mb-2" />
                     </div>
 
                     <div className='flex flex-col gap-1 justify-center items-center text-[12px]'>

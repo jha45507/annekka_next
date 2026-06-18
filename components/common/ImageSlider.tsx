@@ -14,6 +14,7 @@ import { useState } from 'react';
 import SliderNavigationButton from './SliderNavigationButton';
 import ImageLightbox from './ImageLightbox';
 import publicAssets from '@/utils/publicApi';
+import Img from '../Image';
 
 
 export default function ImageSlider({ images }: any) {
@@ -38,7 +39,7 @@ export default function ImageSlider({ images }: any) {
       >
         {
           images?.map((image: any, i:number) => {
-            return <SwiperSlide className=' !z-0 ' key={i}><img src={domain + image} alt={"venue-img"} className='h-full  w-full z-0' /></SwiperSlide>
+            return <SwiperSlide className=' !z-0 ' key={i}><Img src={domain + image} alt={"venue-img"} className='h-full  w-full z-0' /></SwiperSlide>
           })
         }
 
@@ -64,7 +65,7 @@ export default function ImageSlider({ images }: any) {
       >
         {
           images?.map((image: any, i: number) => {
-            return <SwiperSlide className=' !z-0 w-full' key={i}><img src={domain + image} alt={"venue-img"} className=' min-w-full h-full z-0' /></SwiperSlide>
+            return <SwiperSlide className=' !z-0 w-full' key={i}><Img src={domain + image} alt={"venue-img"} className=' min-w-full h-full z-0' /></SwiperSlide>
           })
         }
 
