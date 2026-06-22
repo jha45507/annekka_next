@@ -72,7 +72,7 @@ const RoomDetails = ({slug}: any) => {
 
             <div className="wrapper">
                 <div className='grid grid-cols-10 gap-5 mt-10'>
-                    <div className='col-span-10 md:col-span-6 lg:col-span-7 z-0'>
+                    <div className='col-span-10 md:col-span-6 lg:col-span-7 '>
                         <ImageSlider images={roomData?.images || []} />
 
                         <div className='md:hidden'>

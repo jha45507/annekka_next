@@ -42,7 +42,13 @@ export default function Img({
     return src;
   }, [src, cacheBuster]);
 
-  const finalSrc = imageError ? "/images/image.png" : imageSrc;
+  if (imageError) {
+    return (
+      <></>
+    );
+  }
+
+  const finalSrc = imageError ? "" : imageSrc;
 
   return (
     <Image

@@ -47,7 +47,7 @@ export default function ImageSlider({ images }: any) {
         <SliderNavigationButton direction={"right"} />
 
         <span className='cursor-pointer flex items-center gap-2 z-30 absolute left-4 bottom-4 p-1 px-2 text-sm md:text-md text-white font-bold border-4  border-primary bg-primary hover:opacity-90 transition-all rounded-sm ' onClick={e => setOpen(true)} >
-          <img src="/images/gallery.png" alt="" className='w-5 h-5' />
+          <Img src="/images/gallery.png" alt="" className='w-5 h-5' />
           Show Gallary
         </span>
 
