@@ -44,7 +44,7 @@ export default function Img({
 
   if (imageError) {
     return (
-      <></>
+      <> </>
     );
   }
 

@@ -6,7 +6,7 @@ import RestaurantMenu from './RestaurantMenu'
 const RestaurantPage = () => {
   return (
     <>
-      <BannerPrimary url={"/images/facilities/resturant-annekaa-heights-1.webp"} />
+      <BannerPrimary url={"/images/facilities/resturant-annekaa-heights-1.png"} />
       <RestaurantContant />
       <RestaurantMenu />
     </>
